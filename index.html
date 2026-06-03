@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepVue — AI-Powered Reputation Management Platform</title>
+<meta name="description" content="Monitor, manage, and improve your business reputation with AI-powered insights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg-alt:#f8fafc;--bg-card:#ffffff;--bg-hover:#f1f5f9;
+  --text:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;
+  --border:#e2e8f0;--border-light:#f1f5f9;
+  --primary:#2563eb;--primary-hover:#1d4ed8;--primary-light:#dbeafe;--primary-50:#eff6ff;
+  --success:#059669;--success-light:#d1fae5;--warning:#d97706;--warning-light:#fef3c7;
+  --danger:#dc2626;--danger-light:#fee2e2;--info:#0891b2;--info-light:#cffafe;
+  --sidebar-w:260px;--header-h:64px;--radius:12px;--radius-sm:8px;--radius-xs:6px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -2px rgba(0,0,0,.05);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -4px rgba(0,0,0,.04);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.08),0 8px 10px -6px rgba(0,0,0,.04);
+  --transition:all .2s ease;
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--bg-alt:#1e293b;--bg-card:#1e293b;--bg-hover:#334155;
+  --text:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#64748b;
+  --border:#334155;--border-light:#1e293b;
+  --primary:#3b82f6;--primary-hover:#60a5fa;--primary-light:#1e3a5f;--primary-50:#172554;
+  --success-light:#064e3b;--warning-light:#78350f;--danger-light:#7f1d1d;--info-light:#164e63;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.3),0 2px 4px -2px rgba(0,0,0,.2);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -4px rgba(0,0,0,.3);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.5),0 8px 10px -6px rgba(0,0,0,.4);
+}
+html{font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+a{color:var(--primary);text-decoration:none;transition:var(--transition)}
+a:hover{color:var(--primary-hover)}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:var(--transition)}
+input,select,textarea{font-family:inherit;font-size:inherit;outline:none;transition:var(--transition)}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-secondary)}
+
+/* Utility */
+.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:4px}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}.gap-6{gap:24px}.gap-8{gap:32px}
+.grid{display:grid}.w-full{width:100%}.h-full{height:100%}.relative{position:relative}.absolute{position:absolute}.inset-0{inset:0}
+.text-center{text-align:center}.text-right{text-align:right}.text-xs{font-size:11px}.text-sm{font-size:13px}.text-base{font-size:14px}.text-lg{font-size:16px}.text-xl{font-size:20px}.text-2xl{font-size:24px}.text-3xl{font-size:30px}.text-4xl{font-size:36px}.text-5xl{font-size:48px}
+.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}
+.text-primary{color:var(--primary)}.text-secondary{color:var(--text-secondary)}.text-muted{color:var(--text-muted)}.text-success{color:var(--success)}.text-warning{color:var(--warning)}.text-danger{color:var(--danger)}.text-white{color:#fff}
+.bg-primary{background:var(--primary)}.bg-success{background:var(--success)}.bg-warning{background:var(--warning)}.bg-danger{background:var(--danger)}
+.rounded{border-radius:var(--radius)}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xs{border-radius:var(--radius-xs)}.rounded-full{border-radius:9999px}
+.shadow{box-shadow:var(--shadow)}.shadow-md{box-shadow:var(--shadow-md)}.shadow-lg{box-shadow:var(--shadow-lg)}.shadow-xl{box-shadow:var(--shadow-xl)}
+.overflow-hidden{overflow:hidden}.overflow-auto{overflow:auto}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}.mt-8{margin-top:32px}.mb-1{margin-bottom:4px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mb-8{margin-bottom:32px}.ml-auto{margin-left:auto}
+.p-2{padding:8px}.p-3{padding:12px}.p-4{padding:16px}.p-5{padding:20px}.p-6{padding:24px}.p-8{padding:32px}.px-3{padding-left:12px;padding-right:12px}.px-4{padding-left:16px;padding-right:16px}.px-6{padding-left:24px;padding-right:24px}.px-8{padding-left:32px;padding-right:32px}.py-2{padding-top:8px;padding-bottom:8px}.py-3{padding-top:12px;padding-bottom:12px}.py-4{padding-top:16px;padding-bottom:16px}.py-6{padding-top:24px;padding-bottom:24px}.py-8{padding-top:32px;padding-bottom:32px}.py-12{padding-top:48px;padding-bottom:48px}.py-16{padding-top:64px;padding-bottom:64px}.py-20{padding-top:80px;padding-bottom:80px}.py-24{padding-top:96px;padding-bottom:96px}
+.cursor-pointer{cursor:pointer}.select-none{user-select:none}
+.border{border:1px solid var(--border)}.border-b{border-bottom:1px solid var(--border)}.border-t{border-top:1px solid var(--border)}
+.opacity-0{opacity:0}.opacity-50{opacity:.5}.opacity-75{opacity:.75}
+.hidden{display:none!important}.block{display:block}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideInRight{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes slideInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(.3)}50%{transform:scale(1.05)}70%{transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+.animate-fade{animation:fadeIn .5s ease forwards}
+.animate-fade-up{animation:fadeInUp .6s ease forwards}
+.animate-scale{animation:scaleIn .3s ease forwards}
+.animate-slide-right{animation:slideInRight .3s ease forwards}
+.animate-bounce-in{animation:bounceIn .5s ease forwards}
+.delay-1{animation-delay:.1s;opacity:0}.delay-2{animation-delay:.2s;opacity:0}.delay-3{animation-delay:.3s;opacity:0}.delay-4{animation-delay:.4s;opacity:0}.delay-5{animation-delay:.5s;opacity:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:var(--radius-sm);font-weight:600;font-size:13px;line-height:1;white-space:nowrap;transition:var(--transition)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 1px 2px rgba(37,99,235,.3)}
+.btn-primary:hover{background:var(--primary-hover);box-shadow:0 4px 12px rgba(37,99,235,.3);transform:translateY(-1px)}
+.btn-secondary{background:var(--bg-hover);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border);border-color:var(--text-muted)}
+.btn-ghost{background:transparent;color:var(--text-secondary)}
+.btn-ghost:hover{background:var(--bg-hover);color:var(--text)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#047857}
+.btn-outline{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:var(--radius-xs)}
+.btn-lg{padding:14px 28px;font-size:15px;border-radius:var(--radius)}
+.btn-icon{padding:8px;width:36px;height:36px}
+.btn-icon.sm{width:28px;height:28px;padding:4px}
+
+/* Cards */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);transition:var(--transition)}
+.card:hover{box-shadow:var(--shadow-md)}
+.card-header{padding:20px 24px;border-bottom:1px solid var(--border)}
+.card-body{padding:24px}
+.card-footer{padding:16px 24px;border-top:1px solid var(--border)}
+
+/* Form */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.form-input{width:100%;height:40px;padding:0 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xs);font-size:14px;color:var(--text);transition:var(--transition)}
+.form-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.form-input::placeholder{color:var(--text-muted)}
+textarea.form-input{height:auto;min-height:80px;padding:10px 12px;resize:vertical}
+select.form-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-error{font-size:12px;color:var(--danger);margin-top:4px}
+.form-hint{font-size:12px;color:var(--text-muted);margin-top:4px}
+.checkbox-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
+.checkbox-label input[type="checkbox"]{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:600;line-height:1.4;white-space:nowrap}
+.badge-primary{background:var(--primary-light);color:var(--primary)}
+.badge-success{background:var(--success-light);color:var(--success)}
+.badge-warning{background:var(--warning-light);color:var(--warning)}
+.badge-danger{background:var(--danger-light);color:var(--danger)}
+.badge-info{background:var(--info-light);color:var(--info)}
+.badge-neutral{background:var(--bg-hover);color:var(--text-secondary)}
+
+/* Table */
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+table thead th{padding:10px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;background:var(--bg-alt);border-bottom:1px solid var(--border)}
+table tbody td{padding:12px 16px;border-bottom:1px solid var(--border-light);font-size:13px;vertical-align:middle}
+table tbody tr{transition:var(--transition)}
+table tbody tr:hover{background:var(--bg-hover)}
+table tbody tr:last-child td{border-bottom:none}
+
+/* Avatar */
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#fff;flex-shrink:0}
+.avatar.sm{width:28px;height:28px;font-size:11px}
+.avatar.lg{width:48px;height:48px;font-size:18px}
+.avatar.xl{width:64px;height:64px;font-size:22px}
+
+/* Stars */
+.stars{display:flex;gap:2px}
+.stars .star{font-size:16px;line-height:1}
+.stars .star.filled{color:#f59e0b}
+.stars .star.empty{color:var(--border)}
+
+/* Progress */
+.progress-bar{height:8px;background:var(--bg-hover);border-radius:9999px;overflow:hidden}
+.progress-bar .fill{height:100%;border-radius:9999px;transition:width .8s ease}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.tab{padding:10px 16px;font-size:13px;font-weight:500;color:var(--text-muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:var(--transition)}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* KPI Cards */
+.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.kpi-card.blue::before{background:var(--primary)}.kpi-card.green::before{background:var(--success)}.kpi-card.yellow::before{background:var(--warning)}.kpi-card.red::before{background:var(--danger)}.kpi-card.purple::before{background:#8b5cf6}.kpi-card.cyan::before{background:var(--info)}
+.kpi-icon{width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px}
+.kpi-value{font-size:28px;font-weight:800;line-height:1.2;margin:8px 0 4px;letter-spacing:-.02em}
+.kpi-label{font-size:12px;color:var(--text-muted);font-weight:500}
+.kpi-change{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;margin-top:8px;padding:2px 8px;border-radius:9999px}
+.kpi-change.up{color:var(--success);background:var(--success-light)}
+.kpi-change.down{color:var(--danger);background:var(--danger-light)}
+
+/* Layout */
+.app-layout{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);background:var(--bg-card);border-right:1px solid var(--border);position:fixed;top:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;transition:transform .3s ease}
+.sidebar-brand{padding:16px 20px;display:flex;align-items:center;gap:10px;height:var(--header-h);border-bottom:1px solid var(--border)}
+.sidebar-brand-icon{width:36px;height:36px;background:var(--primary);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;flex-shrink:0}
+.sidebar-brand-text{font-size:18px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px}
+.sidebar-section{margin-bottom:8px}
+.sidebar-section-title{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;padding:8px 12px 4px}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--radius-xs);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);position:relative}
+.sidebar-link:hover{background:var(--bg-hover);color:var(--text)}
+.sidebar-link.active{background:var(--primary-light);color:var(--primary);font-weight:600}
+.sidebar-link .icon{width:20px;height:20px;opacity:.7;flex-shrink:0}
+.sidebar-link.active .icon{opacity:1}
+.sidebar-link .badge-count{margin-left:auto;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:9999px;min-width:18px;text-align:center}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border)}
+.main-content{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.top-bar{height:var(--header-h);background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.top-bar-left{display:flex;align-items:center;gap:16px}
+.top-bar-right{display:flex;align-items:center;gap:12px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0 12px;height:38px;width:280px;transition:var(--transition)}
+.search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light);width:340px}
+.search-box input{flex:1;background:none;border:none;font-size:13px;color:var(--text);height:100%}
+.search-box input::placeholder{color:var(--text-muted)}
+.page-content{flex:1;padding:24px}
+.page-title{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--text);margin-bottom:4px}
+.page-subtitle{font-size:14px;color:var(--text-muted)}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease}
+.modal{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-xl);width:90%;max-width:560px;max-height:85vh;overflow:auto;animation:scaleIn .2s ease}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:700}
+.modal-body{padding:24px}
+.modal-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--border)}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:60;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);animation:slideInRight .3s ease;min-width:300px;max-width:400px}
+.toast.success{border-left:3px solid var(--success)}.toast.error{border-left:3px solid var(--danger)}.toast.warning{border-left:3px solid var(--warning)}.toast.info{border-left:3px solid var(--info)}
+.toast-icon{font-size:18px;flex-shrink:0}
+.toast-body{flex:1}.toast-title{font-size:13px;font-weight:600}.toast-msg{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.toast-close{background:none;font-size:16px;color:var(--text-muted);padding:4px}
+.toast-close:hover{color:var(--text)}
+
+/* Pipeline */
+.pipeline{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.pipeline-col{min-width:260px;max-width:280px;flex:1}
+.pipeline-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:var(--bg-alt);border:1px solid var(--border);border-bottom:none}
+.pipeline-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pipeline-count{font-size:11px;color:var(--text-muted);background:var(--bg-hover);padding:2px 8px;border-radius:9999px}
+.pipeline-body{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--bg-alt);border:1px solid var(--border);border-radius:0 0 var(--radius-sm) var(--radius-sm);min-height:200px}
+.pipeline-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:var(--transition)}
+.pipeline-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.pipeline-card-name{font-weight:600;font-size:13px;margin-bottom:4px}
+.pipeline-card-company{font-size:12px;color:var(--text-muted);margin-bottom:8px}
+.pipeline-card-value{font-size:14px;font-weight:700;color:var(--primary)}
+
+/* Landing */
+.landing-nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);z-index:50}
+[data-theme="dark"] .landing-nav{background:rgba(15,23,42,.85)}
+.landing-nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px}
+.hero{padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 50%,#eef2ff 100%)}
+[data-theme="dark"] .hero-bg{background:linear-gradient(135deg,#172554 0%,#0f172a 50%,#1e1b4b 100%)}
+.hero-content{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--primary-light);border:1px solid var(--primary);border-radius:9999px;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:20px}
+.hero-badge .dot{width:6px;height:6px;background:var(--primary);border-radius:50%;animation:pulse 2s infinite}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.1;letter-spacing:-.03em;color:var(--text);margin-bottom:20px}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--primary),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:18px;color:var(--text-secondary);line-height:1.7;max-width:600px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.hero-trust{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-muted)}
+.hero-trust-item{display:flex;align-items:center;gap:6px}
+.hero-trust-check{color:var(--success);font-weight:700}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;max-width:1200px;margin:0 auto;padding:0 24px}
+.stat-item{text-align:center}
+.stat-value{font-size:40px;font-weight:900;color:var(--text);letter-spacing:-.02em}
+.stat-label{font-size:14px;color:var(--text-muted);margin-top:4px}
+.features-section{background:var(--bg-alt);padding:96px 24px}
+.section-title{font-size:36px;font-weight:900;text-align:center;letter-spacing:-.02em;margin-bottom:12px}
+.section-desc{font-size:16px;color:var(--text-secondary);text-align:center;max-width:600px;margin:0 auto 48px;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.feature-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:var(--transition)}
+.feature-card:hover{border-color:var(--primary);box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.feature-icon{font-size:32px;margin-bottom:16px}
+.feature-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.feature-desc{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.pricing-section{padding:96px 24px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.pricing-card{background:var(--bg-card);border:2px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;transition:var(--transition)}
+.pricing-card.popular{border-color:var(--primary);transform:scale(1.02);box-shadow:var(--shadow-lg)}
+.pricing-popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:9999px}
+.pricing-name{font-size:18px;font-weight:700;margin-bottom:4px}
+.pricing-desc{font-size:12px;color:var(--text-muted);margin-bottom:16px}
+.pricing-price{font-size:36px;font-weight:900;margin-bottom:4px}
+.pricing-price span{font-size:14px;font-weight:500;color:var(--text-muted)}
+.pricing-features{list-style:none;margin:20px 0}
+.pricing-features li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:13px;color:var(--text-secondary)}
+.pricing-features li::before{content:'✓';color:var(--success);font-weight:700;flex-shrink:0}
+.testimonials-section{background:var(--bg-alt);padding:96px 24px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.testimonial-stars{display:flex;gap:2px;margin-bottom:12px;color:#f59e0b}
+.testimonial-text{font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;font-style:italic}
+.testimonial-author{font-weight:600;font-size:14px}
+.testimonial-role{font-size:12px;color:var(--text-muted)}
+.cta-section{padding:96px 24px}
+.cta-card{max-width:900px;margin:0 auto;background:linear-gradient(135deg,#2563eb,#4f46e5);border-radius:20px;padding:64px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='white' fill-opacity='.07'/%3E%3C/svg%3E")}
+.cta-card h2{font-size:36px;font-weight:900;color:#fff;position:relative;margin-bottom:12px}
+.cta-card p{color:rgba(255,255,255,.8);font-size:16px;position:relative;margin-bottom:28px}
+.landing-footer{background:#0f172a;color:#94a3b8;padding:64px 24px 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto 48px}
+.footer-brand{font-size:20px;font-weight:800;color:#fff;margin-bottom:12px}
+.footer-desc{font-size:13px;line-height:1.7;max-width:320px}
+.footer-contact{font-size:13px;margin-top:16px;line-height:1.8}
+.footer-heading{font-size:14px;font-weight:600;color:#fff;margin-bottom:16px}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:8px}
+.footer-links a{color:#94a3b8;font-size:13px}
+.footer-links a:hover{color:#fff}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px}
+
+/* Auth pages */
+.auth-layout{min-height:100vh;display:flex}
+.auth-panel-left{width:50%;background:linear-gradient(135deg,#2563eb,#1e40af);display:flex;flex-direction:column;justify-content:center;padding:64px;position:relative;overflow:hidden;color:#fff}
+.auth-panel-left::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='white' fill-opacity='.06'/%3E%3C/svg%3E")}
+.auth-panel-left .content{position:relative}
+.auth-panel-right{width:50%;display:flex;align-items:center;justify-content:center;padding:48px;background:var(--bg)}
+.auth-form{width:100%;max-width:400px}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:48px}
+.auth-title{font-size:24px;font-weight:800;margin-bottom:8px}
+.auth-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:32px}
+.auth-divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:var(--text-muted);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.google-btn{width:100%;height:44px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-weight:500;font-size:13px;color:var(--text);background:var(--bg)}
+.google-btn:hover{background:var(--bg-hover)}
+.auth-link{font-size:13px;color:var(--text-muted);text-align:center;margin-top:24px}
+.auth-link a{font-weight:600}
+.auth-stats{display:flex;gap:32px;margin-top:48px}
+.auth-stat-val{font-size:28px;font-weight:900;color:#fff}
+.auth-stat-label{font-size:12px;color:rgba(255,255,255,.7)}
+
+/* Notification dropdown */
+.notif-dropdown{position:absolute;top:100%;right:0;width:360px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-xl);z-index:50;animation:scaleIn .2s ease;transform-origin:top right}
+.notif-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.notif-item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:var(--transition)}
+.notif-item:hover{background:var(--bg-hover)}
+.notif-item.unread{background:var(--primary-50)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.notif-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.notif-msg{font-size:12px;color:var(--text-secondary);line-height:1.4}
+.notif-time{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* Chart containers */
+.chart-container{position:relative;width:100%;height:280px}
+.chart-container canvas{width:100%!important;height:100%!important}
+
+/* Review card */
+.review-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg-card);transition:var(--transition)}
+.review-card:hover{box-shadow:var(--shadow-md)}
+.review-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-author-name{font-weight:600;font-size:14px}
+.review-source{font-size:12px;color:var(--text-muted)}
+.review-content{font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:12px}
+.review-footer{display:flex;align-items:center;justify-content:space-between}
+.review-sentiment{font-size:12px;font-weight:600}
+
+/* Responsive */
+.mobile-menu-btn{display:none}
+@media(max-width:1024px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0}
+  .mobile-menu-btn{display:flex}
+  .auth-panel-left{display:none}
+  .auth-panel-right{width:100%}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hero h1{font-size:32px}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:8px}
+}
+
+/* Sidebar overlay for mobile */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
+.sidebar-overlay.show{display:block}
+
+/* Calendar grid */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calendar-header-cell{text-align:center;font-size:11px;font-weight:600;color:var(--text-muted);padding:8px 0}
+.calendar-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px;border-radius:var(--radius-xs);font-size:13px;cursor:pointer;transition:var(--transition);border:1px solid transparent}
+.calendar-cell:hover{background:var(--bg-hover);border-color:var(--border)}
+.calendar-cell.today{background:var(--primary-light);color:var(--primary);font-weight:700}
+.calendar-cell.has-event::after{content:'';width:5px;height:5px;background:var(--primary);border-radius:50%;margin-top:2px}
+.calendar-cell.other-month{color:var(--text-muted);opacity:.4}
+
+/* Responsive sidebar */
+@media(max-width:1024px){
+  .sidebar{position:fixed;z-index:40}
+  .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35;display:none}
+  .sidebar-overlay.show{display:block}
+}
+
+/* Loading spinner */
+.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite}
+.spinner.lg{width:36px;height:36px;border-width:3px}
+
+/* Empty state */
+.empty-state{text-align:center;padding:48px 24px}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.5}
+.empty-title{font-size:16px;font-weight:600;margin-bottom:8px}
+.empty-desc{font-size:13px;color:var(--text-muted);max-width:400px;margin:0 auto 20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============================================================
+// RepVue — Complete Single-File Application
+// ============================================================
+
+// ---- Data Store ----
+const Store = {
+  currentUser: null,
+  theme: localStorage.getItem('rv-theme') || 'light',
+  sidebarOpen: false,
+  notificationsOpen: false,
+  currentRoute: '',
+  currentModal: null,
+  charts: {},
+
+  init() {
+    const saved = localStorage.getItem('rv-user');
+    if (saved) this.currentUser = JSON.parse(saved);
+    document.documentElement.setAttribute('data-theme', this.theme);
+  },
+
+  saveUser() {
+    if (this.currentUser) localStorage.setItem('rv-user', JSON.stringify(this.currentUser));
+    else localStorage.removeItem('rv-user');
+  },
+
+  toggleTheme() {
+    this.theme = this.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', this.theme);
+    localStorage.setItem('rv-theme', this.theme);
+  },
+
+  login(email, password) {
+    const users = DB.users.filter(u => u.email === email && u.password === password);
+    if (!users.length) return null;
+    this.currentUser = users[0];
+    this.saveUser();
+    return users[0];
+  },
+
+  register(data) {
+    const existing = DB.users.find(u => u.email === data.email);
+    if (existing) return null;
+    const user = {
+      id: 'u' + Date.now(),
+      email: data.email,
+      password: data.password,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      role: 'ADMIN',
+      organizationId: 'org1',
+      avatar: null,
+    };
+    DB.users.push(user);
+    this.currentUser = user;
+    this.saveUser();
+    return user;
+  },
+
+  logout() {
+    this.currentUser = null;
+    localStorage.removeItem('rv-user');
+    navigate('/');
+  }
+};
+
+// ---- Mock Database ----
+const DB = {
+  users: [
+    { id:'u1', email:'admin@repvue.io', password:'Demo@2024!', firstName:'Sarah', lastName:'Mitchell', role:'ADMIN', organizationId:'org1', avatar:null, phone:'+1-303-555-0100' },
+    { id:'u2', email:'james@repvue.io', password:'Demo@2024!', firstName:'James', lastName:'Cooper', role:'MANAGER', organizationId:'org1', avatar:null },
+    { id:'u3', email:'emily@repvue.io', password:'Demo@2024!', firstName:'Emily', lastName:'Chen', role:'USER', organizationId:'org1', avatar:null },
+    { id:'u4', email:'viewer@repvue.io', password:'Demo@2024!', firstName:'Alex', lastName:'Rodriguez', role:'VIEWER', organizationId:'org1', avatar:null },
+    { id:'u5', email:'superadmin@repvue.io', password:'Admin@2024!', firstName:'Michael', lastName:'Torres', role:'SUPER_ADMIN', organizationId:'org1', avatar:null },
+  ],
+
+  organizations: [
+    { id:'org1', name:'Summit Dental Care', slug:'summit-dental-care', website:'https://summitdental.example.com', industry:'Healthcare', size:'10-50', address:'1250 Summit Ridge Drive', city:'Denver', state:'CO', country:'US', zipCode:'80202', phone:'+1-303-555-0147', planType:'GROWTH', billingCycle:'MONTHLY', subscriptionStatus:'ACTIVE' }
+  ],
+
+  reviews: [
+    { id:'r1', source:'GOOGLE', authorName:'Jennifer Walsh', rating:5, title:'Best dental experience ever!', content:'Dr. Mitchell and her team at Summit Dental are absolutely wonderful. The office is clean and modern, and the staff is incredibly friendly. My teeth cleaning was thorough and painless. Highly recommend!', sentiment:'POSITIVE', sentimentScore:0.95, status:'RESPONDED', response:'Thank you so much for your wonderful review, Jennifer! We truly appreciate your kind words.', publishedAt:'2024-12-15', organizationId:'org1' },
+    { id:'r2', source:'GOOGLE', authorName:'David Thompson', rating:5, title:'Outstanding care', content:'I had a dental emergency and they fit me in the same day. The entire team was professional and caring. They explained everything clearly and made sure I was comfortable.', sentiment:'POSITIVE', sentimentScore:0.92, status:'RESPONDED', response:'Thank you, David! We\'re glad we could help during your emergency.', publishedAt:'2024-12-10', organizationId:'org1' },
+    { id:'r3', source:'GOOGLE', authorName:'Maria Gonzalez', rating:4, title:'Great service, small wait', content:'Great dental office overall. The quality of care is excellent and the staff is friendly. Only giving 4 stars because I had to wait about 20 minutes past my appointment time.', sentiment:'POSITIVE', sentimentScore:0.75, status:'RESPONDED', response:'Thank you for your honest feedback, Maria. We\'re working to improve our scheduling.', publishedAt:'2024-12-08', organizationId:'org1' },
+    { id:'r4', source:'GOOGLE', authorName:'Robert Kim', rating:5, title:'Family-friendly practice', content:'We bring our whole family here, including our two young kids. The hygienists are great with children and make them feel at ease. The office has a welcoming atmosphere.', sentiment:'POSITIVE', sentimentScore:0.94, status:'RESPONDED', response:'Thank you, Robert! We love treating the whole family.', publishedAt:'2024-12-05', organizationId:'org1' },
+    { id:'r5', source:'GOOGLE', authorName:'Patricia Adams', rating:3, title:'Decent but room for improvement', content:'The dental work itself was fine, but the billing process was confusing. I received multiple bills for the same visit and it took several phone calls to sort out.', sentiment:'NEUTRAL', sentimentScore:0.45, status:'NEW', response:null, publishedAt:'2024-12-01', organizationId:'org1' },
+    { id:'r6', source:'FACEBOOK', authorName:'Michael Brown', rating:5, title:'', content:'Just got my Invisalign done here and the results are amazing! The team was so patient and professional throughout the entire process. Definitely worth every penny.', sentiment:'POSITIVE', sentimentScore:0.97, status:'RESPONDED', response:'Thank you, Michael! Your Invisalign results look fantastic.', publishedAt:'2024-11-28', organizationId:'org1' },
+    { id:'r7', source:'FACEBOOK', authorName:'Amanda Wilson', rating:4, title:'', content:'Nice clean office with state-of-the-art equipment. The dentist was very thorough in explaining my treatment options. I appreciate that they don\'t push unnecessary procedures.', sentiment:'POSITIVE', sentimentScore:0.82, status:'RESPONDED', response:'Thank you, Amanda! Transparency is important to us.', publishedAt:'2024-11-25', organizationId:'org1' },
+    { id:'r8', source:'FACEBOOK', authorName:'Chris Taylor', rating:2, title:'', content:'Had a frustrating experience with scheduling. They canceled my appointment twice without much notice. When I finally got in, the dental work was good, but the scheduling issues were a real headache.', sentiment:'NEGATIVE', sentimentScore:0.25, status:'FLAGGED', response:null, publishedAt:'2024-11-20', organizationId:'org1' },
+    { id:'r9', source:'YELP', authorName:'Linda Martinez', rating:5, title:'Worth the drive!', content:'I drive 30 minutes to come here because the care is that good. The entire team is professional, warm, and genuinely cares about your dental health.', sentiment:'POSITIVE', sentimentScore:0.96, status:'RESPONDED', response:'Thank you, Linda! We appreciate you making the trip.', publishedAt:'2024-11-18', organizationId:'org1' },
+    { id:'r10', source:'YELP', authorName:'Steven Lee', rating:4, title:'Solid dental practice', content:'Good experience overall. Modern office, friendly staff, competent dentists. Prices are reasonable for the area. Parking could be better though.', sentiment:'POSITIVE', sentimentScore:0.78, status:'NEW', response:null, publishedAt:'2024-11-15', organizationId:'org1' },
+    { id:'r11', source:'YELP', authorName:'Karen White', rating:1, title:'Disappointed', content:'Very disappointed with my experience. I felt rushed during my appointment and my questions weren\'t fully answered. The dentist seemed distracted.', sentiment:'NEGATIVE', sentimentScore:0.12, status:'FLAGGED', response:null, publishedAt:'2024-11-10', organizationId:'org1' },
+    { id:'r12', source:'GOOGLE', authorName:'Thomas Anderson', rating:5, title:'Incredible team', content:'Summit Dental has completely changed my perspective on going to the dentist. The anxiety I used to feel is gone because of how comfortable they make you feel.', sentiment:'POSITIVE', sentimentScore:0.93, status:'RESPONDED', response:'Thank you, Thomas! Overcoming dental anxiety is so important to us.', publishedAt:'2024-11-05', organizationId:'org1' },
+    { id:'r13', source:'TRUSTPILOT', authorName:'Rachel Green', rating:5, title:'Top-notch dental care', content:'I\'ve been to many dentists over the years and Summit Dental is by far the best. They take the time to listen, explain everything clearly, and provide excellent care.', sentiment:'POSITIVE', sentimentScore:0.91, status:'RESPONDED', response:'Thank you for the kind words, Rachel!', publishedAt:'2024-11-01', organizationId:'org1' },
+    { id:'r14', source:'GOOGLE', authorName:'Daniel Clark', rating:4, title:'Recommended', content:'Solid dental practice with modern equipment and knowledgeable staff. The only minor issue was the wait time for my first visit as a new patient.', sentiment:'POSITIVE', sentimentScore:0.80, status:'NEW', response:null, publishedAt:'2024-10-28', organizationId:'org1' },
+    { id:'r15', source:'FACEBOOK', authorName:'Susan Miller', rating:5, title:'', content:'My daughter was terrified of the dentist until we found Summit Dental. The pediatric team here is absolutely fantastic. They turned what used to be a traumatic experience into something she looks forward to!', sentiment:'POSITIVE', sentimentScore:0.95, status:'RESPONDED', response:'Thank you, Susan! Making kids comfortable is one of our specialties.', publishedAt:'2024-10-20', organizationId:'org1' },
+  ],
+
+  contacts: [
+    { id:'c1', firstName:'Alex', lastName:'Johnson', email:'alex.j@example.com', phone:'+1-303-555-0201', company:'Tech Solutions Inc', status:'CUSTOMER', source:'website', score:85 },
+    { id:'c2', firstName:'Sarah', lastName:'Williams', email:'sarah.w@example.com', phone:'+1-303-555-0202', company:'Creative Designs', status:'PROSPECT', source:'referral', score:72 },
+    { id:'c3', firstName:'Michael', lastName:'Davis', email:'mike.d@example.com', phone:'+1-303-555-0203', company:'Davis & Associates', status:'CUSTOMER', source:'google', score:91 },
+    { id:'c4', firstName:'Jessica', lastName:'Brown', email:'jess.b@example.com', phone:'+1-303-555-0204', company:'Brown Enterprises', status:'LEAD', source:'linkedin', score:45 },
+    { id:'c5', firstName:'Ryan', lastName:'Miller', email:'ryan.m@example.com', phone:'+1-303-555-0205', company:'Miller Corp', status:'PROSPECT', source:'apollo', score:63 },
+    { id:'c6', firstName:'Amanda', lastName:'Taylor', email:'amanda.t@example.com', phone:'+1-303-555-0206', company:'Taylor Dental Supplies', status:'CUSTOMER', source:'hubspot', score:88 },
+    { id:'c7', firstName:'Christopher', lastName:'Wilson', email:'chris.w@example.com', phone:'+1-303-555-0207', company:'Wilson Law Group', status:'LEAD', source:'cold_outreach', score:31 },
+    { id:'c8', firstName:'Nicole', lastName:'Anderson', email:'nicole.a@example.com', phone:'+1-303-555-0208', company:'Anderson Insurance', status:'PROSPECT', source:'event', score:67 },
+    { id:'c9', firstName:'Kevin', lastName:'Thomas', email:'kevin.t@example.com', phone:'+1-303-555-0209', company:'Thomas Marketing', status:'CUSTOMER', source:'referral', score:79 },
+    { id:'c10', firstName:'Stephanie', lastName:'Jackson', email:'steph.j@example.com', phone:'+1-303-555-0210', company:'Jackson Real Estate', status:'LEAD', source:'website', score:52 },
+  ],
+
+  leads: [
+    { id:'l1', contactId:'c4', stage:'NEW', value:3500, probability:10, source:'linkedin', assignedToId:'u1', notes:'Interested in review management' },
+    { id:'l2', contactId:'c7', stage:'CONTACTED', value:5200, probability:25, source:'cold_outreach', assignedToId:'u2', notes:'Had initial call, sent proposal' },
+    { id:'l3', contactId:'c2', stage:'QUALIFIED', value:8400, probability:40, source:'referral', assignedToId:'u1', notes:'Budget confirmed, decision maker involved' },
+    { id:'l4', contactId:'c5', stage:'PROPOSAL', value:12000, probability:60, source:'apollo', assignedToId:'u2', notes:'Sent detailed proposal, reviewing with team' },
+    { id:'l5', contactId:'c8', stage:'NEGOTIATION', value:15000, probability:75, source:'event', assignedToId:'u1', notes:'Negotiating contract terms' },
+    { id:'l6', contactId:'c1', stage:'WON', value:6800, probability:100, source:'website', assignedToId:'u1', notes:'Signed 12-month contract', actualCloseDate:'2024-11-15' },
+    { id:'l7', contactId:'c3', stage:'WON', value:9200, probability:100, source:'google', assignedToId:'u2', notes:'Upgraded to Growth plan', actualCloseDate:'2024-11-01' },
+    { id:'l8', contactId:'c10', stage:'LOST', value:4500, probability:0, source:'website', assignedToId:'u2', notes:'Chose competitor', lostReason:'Price' },
+  ],
+
+  campaigns: [
+    { id:'cmp1', name:'Q1 Review Boost', type:'REVIEW_REQUEST', status:'COMPLETED', config:{channel:'email'}, stats:{sent:200,opened:156,completed:89}, createdAt:'2024-10-01' },
+    { id:'cmp2', name:'Spring Email Newsletter', type:'EMAIL', status:'COMPLETED', config:{}, stats:{sent:1500,delivered:1478,opened:823,clicked:234}, createdAt:'2024-10-15' },
+    { id:'cmp3', name:'LinkedIn Outreach - Local Biz', type:'LINKEDIN', status:'ACTIVE', config:{dailyLimit:25}, stats:{sent:342,connected:128,replied:45}, createdAt:'2024-11-01' },
+    { id:'cmp4', name:'Summer Patient Follow-up', type:'REVIEW_REQUEST', status:'ACTIVE', config:{channel:'sms'}, stats:{sent:75,completed:32}, createdAt:'2024-11-15' },
+    { id:'cmp5', name:'Re-engagement Campaign', type:'EMAIL', status:'DRAFT', config:{}, stats:{}, createdAt:'2024-12-01' },
+  ],
+
+  appointments: [
+    { id:'a1', title:'Consultation', contactId:'c1', startTime:'2024-12-20T10:00', endTime:'2024-12-20T10:30', status:'SCHEDULED', location:'1250 Summit Ridge Drive' },
+    { id:'a2', title:'Follow-up', contactId:'c3', startTime:'2024-12-20T14:00', endTime:'2024-12-20T14:30', status:'CONFIRMED', location:'1250 Summit Ridge Drive' },
+    { id:'a3', title:'Review Meeting', contactId:'c5', startTime:'2024-12-21T09:00', endTime:'2024-12-21T10:00', status:'SCHEDULED', location:'Virtual' },
+    { id:'a4', title:'Partnership Discussion', contactId:'c8', startTime:'2024-12-22T11:00', endTime:'2024-12-22T12:00', status:'SCHEDULED', location:'1250 Summit Ridge Drive' },
+    { id:'a5', title:'Cleaning', contactId:'c6', startTime:'2024-12-18T15:00', endTime:'2024-12-18T15:45', status:'COMPLETED', location:'1250 Summit Ridge Drive' },
+    { id:'a6', title:'Consultation', contactId:'c9', startTime:'2024-12-19T10:30', endTime:'2024-12-19T11:00', status:'COMPLETED', location:'Virtual' },
+  ],
+
+  emailTemplates: [
+    { id:'et1', name:'Review Request', subject:'We\'d love your feedback, {{firstName}}!', htmlContent:'<p>Hi {{firstName}}, thank you for choosing Summit Dental Care! We hope you had a great experience.</p><p><a href="{{reviewLink}}">Leave a Review</a></p>', category:'review_request' },
+    { id:'et2', name:'Follow-up', subject:'How was your visit, {{firstName}}?', htmlContent:'<p>Hi {{firstName}}, we wanted to check in after your recent visit. Your feedback is important to us!</p>', category:'follow_up' },
+    { id:'et3', name:'Newsletter', subject:'Summit Dental - Monthly Update', htmlContent:'<h2>Monthly Update</h2><p>Here\'s what\'s new this month at Summit Dental Care...</p>', category:'newsletter' },
+    { id:'et4', name:'Appointment Reminder', subject:'Reminder: Your appointment tomorrow', htmlContent:'<p>Hi {{firstName}}, this is a friendly reminder about your appointment tomorrow at {{time}}.</p>', category:'reminder' },
+  ],
+
+  emailCampaigns: [
+    { id:'ec1', name:'January Review Requests', templateId:'et1', status:'ACTIVE', sentAt:'2024-12-15', stats:{sent:120,delivered:118,opened:78,clicked:34} },
+    { id:'ec2', name:'December Newsletter', templateId:'et3', status:'COMPLETED', sentAt:'2024-12-01', stats:{sent:1500,delivered:1478,opened:823,clicked:234} },
+  ],
+
+  linkedInCampaigns: [
+    { id:'li1', name:'Local Business Outreach', status:'ACTIVE', prospectList:['John Smith','Jane Doe','Bob Wilson'], connectionMsg:'Hi {{firstName}}, I noticed your great work at {{company}}. Would love to connect!', dailyLimit:20, stats:{sent:156,connected:67,replied:23,meetings:8} },
+  ],
+
+  payments: [
+    { id:'p1', amount:149, status:'SUCCEEDED', description:'RepVue Growth Plan - Monthly', paidAt:'2024-12-01' },
+    { id:'p2', amount:149, status:'SUCCEEDED', description:'RepVue Growth Plan - Monthly', paidAt:'2024-11-01' },
+    { id:'p3', amount:149, status:'SUCCEEDED', description:'RepVue Growth Plan - Monthly', paidAt:'2024-10-01' },
+  ],
+
+  notifications: [
+    { id:'n1', type:'review', title:'New Review Alert', message:'Jennifer Walsh left a 5-star review on Google', isRead:false, createdAt:'2024-12-15T10:30:00' },
+    { id:'n2', type:'review', title:'Negative Review', message:'Karen White left a 1-star review that needs attention', isRead:false, createdAt:'2024-12-14T14:20:00' },
+    { id:'n3', type:'campaign', title:'Campaign Complete', message:'Q1 Review Boost completed with 89 new reviews collected', isRead:true, createdAt:'2024-12-13T09:00:00' },
+    { id:'n4', type:'lead', title:'Deal Won', message:'New deal closed with Anderson Insurance for $5,200', isRead:true, createdAt:'2024-12-12T16:45:00' },
+    { id:'n5', type:'system', title:'Subscription Reminder', message:'Your next billing date is in 5 days', isRead:false, createdAt:'2024-12-11T08:00:00' },
+  ],
+
+  activities: [
+    { id:'act1', action:'REVIEW_RECEIVED', description:'New 5-star review from Jennifer Walsh on Google', createdAt:'2024-12-15T10:30:00' },
+    { id:'act2', action:'CAMPAIGN_COMPLETED', description:'Q1 Review Boost completed with 89 reviews', createdAt:'2024-12-14T14:00:00' },
+    { id:'act3', action:'LEAD_WON', description:'Deal won with Anderson Insurance - $5,200', createdAt:'2024-12-13T11:20:00' },
+    { id:'act4', action:'CONTACT_IMPORTED', description:'10 contacts imported from HubSpot', createdAt:'2024-12-12T09:15:00' },
+    { id:'act5', action:'REVIEW_FLAGGED', description:'Negative review from Karen White flagged', createdAt:'2024-12-11T16:30:00' },
+    { id:'act6', action:'CAMPAIGN_STARTED', description:'LinkedIn Outreach campaign started', createdAt:'2024-12-10T08:00:00' },
+    { id:'act7', action:'TEAM_MEMBER_ADDED', description:'James Cooper added as Manager', createdAt:'2024-12-09T13:45:00' },
+    { id:'act8', action:'SUBSCRIPTION_RENEWED', description:'Growth plan renewed for $149/month', createdAt:'2024-12-08T00:00:00' },
+  ],
+
+  reviewRequests: [
+    { id:'rr1', contactName:'Alex Johnson', contactEmail:'alex.j@example.com', channel:'email', status:'completed', sentAt:'2024-12-10', completedAt:'2024-12-11' },
+    { id:'rr2', contactName:'Maria Gonzalez', contactEmail:'maria.g@example.com', channel:'email', status:'completed', sentAt:'2024-12-09', completedAt:'2024-12-10' },
+    { id:'rr3', contactName:'Ryan Miller', contactEmail:'ryan.m@example.com', channel:'sms', status:'sent', sentAt:'2024-12-14' },
+    { id:'rr4', contactName:'Jessica Brown', contactEmail:'jess.b@example.com', channel:'email', status:'opened', sentAt:'2024-12-13' },
+    { id:'rr5', contactName:'Kevin Thomas', contactEmail:'kevin.t@example.com', channel:'email', status:'pending', sentAt:null },
+  ]
+};
+
+// ---- Helpers ----
+function $(sel) { return document.querySelector(sel) }
+function $$(sel) { return document.querySelectorAll(sel) }
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'className') el.className = v;
+    else if (k === 'innerHTML') el.innerHTML = v;
+    else if (k === 'textContent') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else el.setAttribute(k, v);
+  }
+  for (const child of children.flat()) {
+    if (child == null) continue;
+    el.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+  }
+  return el;
+}
+
+function formatCurrency(n) { return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n) }
+function formatDate(d) { return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) }
+function timeAgo(d) {
+  const s = Math.floor((Date.now() - new Date(d)) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s/60) + 'm ago';
+  if (s < 86400) return Math.floor(s/3600) + 'h ago';
+  if (s < 2592000) return Math.floor(s/86400) + 'd ago';
+  return formatDate(d);
+}
+function initials(fn, ln) { return (fn?.[0]||'') + (ln?.[0]||'') }
+function avatarColors() { return ['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#0891b2','#4f46e5','#be185d'] }
+function getAvatarColor(name) { let h=0; for(let i=0;i<name.length;i++) h=name.charCodeAt(i)+((h<<5)-h); return avatarColors()[Math.abs(h)%avatarColors().length] }
+function getStars(r) { let s=''; for(let i=1;i<=5;i++) s += `<span class="star ${i<=r?'filled':'empty'}">★</span>`; return s }
+function getSentimentBadge(s) {
+  if(s==='POSITIVE') return '<span class="badge badge-success">Positive</span>';
+  if(s==='NEGATIVE') return '<span class="badge badge-danger">Negative</span>';
+  return '<span class="badge badge-warning">Neutral</span>';
+}
+function getStatusBadge(s) {
+  const m={NEW:'badge-primary',ACTIVE:'badge-success',DRAFT:'badge-neutral',COMPLETED:'badge-info',PAUSED:'badge-warning',SCHEDULED:'badge-primary',CONFIRMED:'badge-success',RESPONDED:'badge-success',FLAGGED:'badge-danger',ARCHIVED:'badge-neutral',SENT:'badge-primary',OPENED:'badge-info',CLICKED:'badge-info',PENDING:'badge-warning',COMPLETED:'badge-success',SUCCEEDED:'badge-success',FAILED:'badge-danger'};
+  return `<span class="badge ${m[s]||'badge-neutral'}">${s}</span>`;
+}
+
+function showToast(title, msg, type='info') {
+  const icons = { success:'✓', error:'✕', warning:'⚠', info:'ℹ' };
+  const t = h('div',{className:`toast ${type}`},
+    h('span',{className:'toast-icon',textContent:icons[type]}),
+    h('div',{className:'toast-body'},h('div',{className:'toast-title',textContent:title}),h('div',{className:'toast-msg',textContent:msg})),
+    h('button',{className:'toast-close',onClick:()=>t.remove(),textContent:'×'})
+  );
+  $('#toastContainer').appendChild(t);
+  setTimeout(()=>t.remove(), 4000);
+}
+
+function destroyCharts() {
+  Object.values(Store.charts).forEach(c => c?.destroy?.());
+  Store.charts = {};
+}
+
+// ---- Router ----
+const routes = {};
+function route(path, handler) { routes[path] = handler }
+function navigate(path) {
+  window.history.pushState({}, '', path);
+  handleRoute();
+}
+function handleRoute() {
+  const path = window.location.pathname;
+  Store.currentRoute = path;
+  destroyCharts();
+
+  if (Store.currentUser && (path === '/login' || path === '/register')) {
+    navigate('/dashboard');
+    return;
+  }
+
+  for (const [pattern, handler] of Object.entries(routes)) {
+    if (matchRoute(pattern, path)) {
+      handler(extractParams(pattern, path));
+      return;
+    }
+  }
+  renderLanding();
+}
+
+function matchRoute(pattern, path) {
+  const pParts = pattern.split('/');
+  const pathParts = path.split('/');
+  if (pParts.length !== pathParts.length) return false;
+  return pParts.every((p, i) => p.startsWith(':') || p === pathParts[i]);
+}
+function extractParams(pattern, path) {
+  const params = {};
+  pattern.split('/').forEach((p, i) => { if (p.startsWith(':')) params[p.slice(1)] = path.split('/')[i] });
+  return params;
+}
+window.addEventListener('popstate', handleRoute);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a && a.getAttribute('href')?.startsWith('/') && !a.getAttribute('href')?.startsWith('//')) {
+    e.preventDefault();
+    navigate(a.getAttribute('href'));
+  }
+});
+
+// ---- SVG Icons ----
+const icons = {
+  grid:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>',
+  star:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>',
+  msg:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>',
+  chart:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
+  send:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>',
+  mail:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>',
+  users:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+  calendar:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>',
+  settings:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
+  credit:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>',
+  file:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+  search:'<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>',
+  bell:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>',
+  sun:'<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+  moon:'<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
+  menu:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  close:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>',
+  funnel:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>',
+  thumbs:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>',
+  megaphone:'<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>',
+  arrowUp:'<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17l9.2-9.2M17 17V7H7"/></svg>',
+  arrowDown:'<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7l-9.2 9.2M7 7v10h10"/></svg>',
+  linkedin:'<svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+};
+
+// ---- Page: Landing ----
+function renderLanding() {
+  const app = $('#app');
+  app.innerHTML = `
+    <div class="landing-nav">
+      <div class="landing-nav-inner">
+        <div class="flex items-center gap-2">
+          <div class="sidebar-brand-icon">R</div>
+          <span class="text-xl font-bold">RepVue</span>
+        </div>
+        <div class="flex items-center gap-6" style="font-size:13px">
+          <a href="#features" class="text-secondary">Features</a>
+          <a href="#pricing" class="text-secondary">Pricing</a>
+          <a href="/about" class="text-secondary">About</a>
+          <a href="/contact" class="text-secondary">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="btn btn-ghost btn-sm" onclick="Store.toggleTheme();renderLanding()">${Store.theme==='light'?icons.moon:icons.sun}</button>
+          <a href="/login" class="btn btn-ghost btn-sm">Sign In</a>
+          <a href="/register" class="btn btn-primary btn-sm">Start Free Trial</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content" style="max-width:700px">
+        <div class="hero-badge animate-fade"><span class="dot"></span>AI-Powered Reputation Intelligence</div>
+        <h1 class="animate-fade delay-1">Your reputation, <br><span class="gradient">amplified.</span></h1>
+        <p class="hero-desc animate-fade delay-2">Monitor reviews across every platform, respond with AI precision, and build an unshakable online presence. Trusted by 2,500+ businesses to protect what matters most.</p>
+        <div class="hero-actions animate-fade delay-3">
+          <a href="/register" class="btn btn-primary btn-lg">Start Free 14-Day Trial →</a>
+          <button class="btn btn-secondary btn-lg">▶ Watch Demo</button>
+        </div>
+        <div class="hero-trust animate-fade delay-4">
+          <span class="hero-trust-item"><span class="hero-trust-check">✓</span> No credit card required</span>
+          <span class="hero-trust-item"><span class="hero-trust-check">✓</span> 14-day free trial</span>
+          <span class="hero-trust-item"><span class="hero-trust-check">✓</span> Cancel anytime</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:48px 24px;border-bottom:1px solid var(--border);border-top:1px solid var(--border)">
+      <p class="text-center text-muted text-sm mb-6">Trusted by industry leaders worldwide</p>
+      <div class="flex justify-center gap-8 flex-wrap" style="opacity:.4">
+        ${['Google Partner','HubSpot Connected','Stripe Secured','SOC 2 Compliant'].map(b=>`<span class="font-semibold text-lg text-muted">${b}</span>`).join('')}
+      </div>
+    </section>
+
+    <section style="padding:80px 24px">
+      <div class="stats-grid">
+        <div class="stat-item animate-fade delay-1"><div class="stat-value">2,500+</div><div class="stat-label">Active Businesses</div></div>
+        <div class="stat-item animate-fade delay-2"><div class="stat-value">15M+</div><div class="stat-label">Reviews Monitored</div></div>
+        <div class="stat-item animate-fade delay-3"><div class="stat-value">4.8x</div><div class="stat-label">Avg ROI Increase</div></div>
+        <div class="stat-item animate-fade delay-4"><div class="stat-value">98%</div><div class="stat-label">Customer Satisfaction</div></div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <h2 class="section-title">Everything you need to manage your reputation</h2>
+      <p class="section-desc">From review monitoring to AI-powered responses, RepVue gives you complete control over your online presence.</p>
+      <div class="features-grid">
+        ${[
+          {icon:'🔍',title:'Review Monitoring',desc:'Track reviews across Google, Facebook, Yelp, and 50+ platforms in real-time with instant alerts.'},
+          {icon:'🤖',title:'AI Response Generator',desc:'Generate professional, personalized review responses in seconds with advanced AI language models.'},
+          {icon:'📊',title:'Sentiment Analysis',desc:'Understand customer sentiment trends with advanced NLP analysis and actionable insights.'},
+          {icon:'📧',title:'Email Campaigns',desc:'Automated review request campaigns with open tracking, click analytics, and drip sequences.'},
+          {icon:'🔗',title:'CRM Integration',desc:'Sync with HubSpot, GoHighLevel, and manage your entire customer pipeline seamlessly.'},
+          {icon:'💼',title:'LinkedIn Automation',desc:'Automated outreach sequences and follow-ups to grow your professional network.'},
+          {icon:'📅',title:'Calendar & Scheduling',desc:'Integrated appointment scheduling with Google Calendar and Calendly sync.'},
+          {icon:'📈',title:'Advanced Analytics',desc:'Comprehensive dashboards with trend analysis, forecasting, and predictive insights.'},
+          {icon:'🛡️',title:'Reputation Score',desc:'AI-powered reputation score with actionable improvement recommendations and benchmarks.'},
+        ].map((f,i)=>`
+          <div class="feature-card animate-fade" style="animation-delay:${i*80}ms">
+            <div class="feature-icon">${f.icon}</div>
+            <div class="feature-title">${f.title}</div>
+            <div class="feature-desc">${f.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing-section">
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-desc">Start free, upgrade when you need more. No hidden fees.</p>
+      <div class="pricing-grid">
+        ${[
+          {name:'Starter',price:'$49',desc:'For small businesses',features:['1 location','500 review monitoring','Basic AI responses','Email support','Review request campaigns'],popular:false},
+          {name:'Growth',price:'$149',desc:'For growing teams',features:['3 locations','2,000 review monitoring','Advanced AI','CRM integration','Priority support','Analytics dashboard'],popular:true},
+          {name:'Professional',price:'$349',desc:'For established businesses',features:['10 locations','Unlimited monitoring','Full AI suite','All integrations','Dedicated CSM','Custom reports'],popular:false},
+          {name:'Enterprise',price:'$749',desc:'For large organizations',features:['Unlimited locations','White-label','Custom AI training','API access','24/7 support','SLA guarantee'],popular:false},
+        ].map(p=>`
+          <div class="pricing-card ${p.popular?'popular':''}">
+            ${p.popular?'<div class="pricing-popular-badge">Most Popular</div>':''}
+            <div class="pricing-name">${p.name}</div>
+            <div class="pricing-desc">${p.desc}</div>
+            <div class="pricing-price">${p.price}<span>/month</span></div>
+            <ul class="pricing-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+            <a href="/register" class="btn ${p.popular?'btn-primary':'btn-secondary'} w-full">Start Free Trial</a>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="testimonials-section">
+      <h2 class="section-title">What our customers say</h2>
+      <div class="testimonials-grid">
+        ${[
+          {name:'Dr. Sarah Mitchell',role:'Owner, Summit Dental Care',text:'RepVue transformed how we manage our online presence. Our Google rating went from 4.2 to 4.8 in just 3 months. The AI response suggestions are incredibly accurate.',stars:5},
+          {name:'Marcus Johnson',role:'Marketing Director, TechScale',text:'The LinkedIn automation alone paid for the subscription 10x over. We generated 45 qualified leads in the first month. The analytics are outstanding.',stars:5},
+          {name:'Lisa Chen',role:'Operations Manager, GreenLeaf Spa',text:'Switching to RepVue saved us 15 hours per week. The review request campaigns are incredibly effective — we went from 5 reviews/month to 40+.',stars:5},
+        ].map(t=>`
+          <div class="testimonial-card">
+            <div class="testimonial-stars">${'★'.repeat(t.stars)}</div>
+            <div class="testimonial-text">"${t.text}"</div>
+            <div class="testimonial-author">${t.name}</div>
+            <div class="testimonial-role">${t.role}</div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-card">
+        <h2>Ready to take control of your reputation?</h2>
+        <p>Join 2,500+ businesses already using RepVue to build, monitor, and protect their online reputation.</p>
+        <div class="flex justify-center gap-4">
+          <a href="/register" class="btn btn-lg" style="background:#fff;color:#2563eb;font-weight:700">Start Free Trial</a>
+          <button class="btn btn-lg" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)">Talk to Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">RepVue</div>
+          <p class="footer-desc">AI-powered reputation management platform helping businesses monitor, manage, and improve their online presence.</p>
+          <div class="footer-contact">
+            <p>RepVue Technologies Inc.</p>
+            <p>1847 Market Street, Suite 300</p>
+            <p>San Francisco, CA 94103</p>
+            <p style="margin-top:8px">support@repvue.io | +1 (415) 555-0198</p>
+          </div>
+        </div>
+        <div><h4 class="footer-heading">Product</h4><ul class="footer-links"><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Integrations</a></li><li><a href="#">API Docs</a></li></ul></div>
+        <div><h4 class="footer-heading">Company</h4><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="#">Careers</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Legal</h4><ul class="footer-links"><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} RepVue Technologies Inc. All rights reserved.</span>
+        <span>Made with care in San Francisco</span>
+      </div>
+    </footer>
+  `;
+}
+
+// ---- Page: Login ----
+function renderLogin() {
+  const app = $('#app');
+  app.innerHTML = `
+    <div class="auth-layout">
+      <div class="auth-panel-left">
+        <div class="content">
+          <div class="flex items-center gap-3 mb-12">
+            <div style="width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px">R</div>
+            <span style="font-size:24px;font-weight:900;color:#fff">RepVue</span>
+          </div>
+          <h2 style="font-size:36px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:16px">Manage your reputation<br>with confidence</h2>
+          <p style="color:rgba(255,255,255,.8);font-size:16px;line-height:1.7;max-width:440px">Join 2,500+ businesses using AI-powered insights to build trust, monitor reviews, and grow their online presence.</p>
+          <div class="auth-stats">
+            <div><div class="auth-stat-val">15M+</div><div class="auth-stat-label">Reviews monitored</div></div>
+            <div><div class="auth-stat-val">4.8x</div><div class="auth-stat-label">Average ROI</div></div>
+            <div><div class="auth-stat-val">98%</div><div class="auth-stat-label">Satisfaction</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-panel-right">
+        <div class="auth-form">
+          <div class="auth-logo">
+            <div class="sidebar-brand-icon" style="display:flex">R</div>
+            <span class="text-xl font-bold">RepVue</span>
+          </div>
+          <h1 class="auth-title">Welcome back</h1>
+          <p class="auth-subtitle">Sign in to your RepVue account</p>
+          <form id="loginForm">
+            <div class="form-group">
+              <label>Email address</label>
+              <input type="email" class="form-input" id="loginEmail" placeholder="you@company.com" required>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <div class="flex justify-between items-center mb-4">
+              <label class="checkbox-label"><input type="checkbox"> Remember me</label>
+              <a href="#" class="text-sm font-medium">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" style="height:44px">Sign in</button>
+          </form>
+          <div class="auth-divider">or continue with</div>
+          <button class="google-btn" onclick="showToast('Google OAuth','Google login requires API configuration','info')">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+          <p class="auth-link">Don't have an account? <a href="/register">Start free trial</a></p>
+          <div style="margin-top:24px;padding:16px;background:var(--bg-alt);border-radius:var(--radius-sm);border:1px solid var(--border)">
+            <p class="text-xs font-semibold mb-2" style="color:var(--primary)">Demo Credentials</p>
+            <p class="text-xs text-muted">Admin: <strong>admin@repvue.io</strong> / <strong>Demo@2024!</strong></p>
+            <p class="text-xs text-muted">Manager: james@repvue.io / Demo@2024!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  $('#loginForm').onsubmit = e => {
+    e.preventDefault();
+    const user = Store.login($('#loginEmail').value, $('#loginPassword').value);
+    if (user) { showToast('Welcome back!',`Signed in as ${user.firstName} ${user.lastName}`,'success'); navigate('/dashboard'); }
+    else showToast('Error','Invalid email or password','error');
+  };
+}
+
+// ---- Page: Register ----
+function renderRegister() {
+  const app = $('#app');
+  app.innerHTML = `
+    <div class="flex items-center justify-center" style="min-height:100vh;background:linear-gradient(135deg,var(--primary-50),var(--bg),#eef2ff);padding:24px">
+      <div style="width:100%;max-width:460px">
+        <div class="text-center mb-8">
+          <a href="/" class="auth-logo" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:24px">
+            <div class="sidebar-brand-icon">R</div>
+            <span class="text-2xl font-bold">RepVue</span>
+          </a>
+          <h1 class="auth-title text-center">Start your free trial</h1>
+          <p class="auth-subtitle text-center">No credit card required. 14 days free.</p>
+        </div>
+        <div class="card" style="padding:32px">
+          <form id="registerForm">
+            <div class="form-row">
+              <div class="form-group"><label>First name</label><input class="form-input" id="regFirst" required></div>
+              <div class="form-group"><label>Last name</label><input class="form-input" id="regLast" required></div>
+            </div>
+            <div class="form-group"><label>Company name</label><input class="form-input" id="regCompany" required></div>
+            <div class="form-group"><label>Work email</label><input type="email" class="form-input" id="regEmail" required></div>
+            <div class="form-group"><label>Password</label><input type="password" class="form-input" id="regPassword" required minlength="8"><p class="form-hint">Must be at least 8 characters</p></div>
+            <button type="submit" class="btn btn-primary w-full" style="height:44px">Start Free Trial</button>
+          </form>
+          <p class="text-xs text-muted text-center mt-4">By signing up, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a></p>
+        </div>
+        <p class="auth-link">Already have an account? <a href="/login">Sign in</a></p>
+      </div>
+    </div>
+  `;
+  $('#registerForm').onsubmit = e => {
+    e.preventDefault();
+    const user = Store.register({
+      firstName:$('#regFirst').value, lastName:$('#regLast').value,
+      email:$('#regEmail').value, password:$('#regPassword').value,
+      companyName:$('#regCompany').value,
+    });
+    if (user) { showToast('Account created!','Your 14-day trial has started.','success'); navigate('/dashboard'); }
+    else showToast('Error','An account with this email already exists','error');
+  };
+}
+
+// ---- Dashboard Layout ----
+function renderDashboardLayout(content, activeRoute) {
+  if (!Store.currentUser) { navigate('/login'); return; }
+  const u = Store.currentUser;
+  const isAdmin = u.role === 'SUPER_ADMIN' || u.role === 'ADMIN';
+  const unread = DB.notifications.filter(n=>!n.isRead).length;
+
+  const navSections = [
+    { label:'Main', items:[
+      {icon:'grid',label:'Dashboard',href:'/dashboard'},
+      {icon:'star',label:'Reputation Score',href:'/dashboard/reputation'},
+      {icon:'msg',label:'Reviews',href:'/dashboard/reviews',badge:DB.reviews.filter(r=>r.status==='NEW').length},
+      {icon:'chart',label:'Review Analytics',href:'/dashboard/reviews/analytics'},
+    ]},
+    { label:'Growth', items:[
+      {icon:'thumbs',label:'Customer Feedback',href:'/dashboard/feedback'},
+      {icon:'send',label:'Review Requests',href:'/dashboard/review-requests'},
+      {icon:'megaphone',label:'Campaigns',href:'/dashboard/campaigns'},
+      {icon:'mail',label:'Email Marketing',href:'/dashboard/email'},
+      {icon:'linkedin',label:'LinkedIn',href:'/dashboard/linkedin'},
+    ]},
+    { label:'CRM', items:[
+      {icon:'users',label:'Contacts',href:'/dashboard/contacts'},
+      {icon:'funnel',label:'Leads & Pipeline',href:'/dashboard/leads'},
+      {icon:'calendar',label:'Appointments',href:'/dashboard/appointments'},
+    ]},
+    { label:'Account', items:[
+      {icon:'users',label:'Team Members',href:'/dashboard/team'},
+      {icon:'file',label:'Reports',href:'/dashboard/reports'},
+      {icon:'credit',label:'Billing',href:'/dashboard/billing'},
+      {icon:'settings',label:'Settings',href:'/dashboard/settings'},
+    ]},
+  ];
+
+  if (isAdmin) {
+    navSections.push({ label:'Admin', items:[
+      {icon:'settings',label:'Admin Panel',href:'/admin'},
+    ]});
+  }
+
+  const app = $('#app');
+  app.innerHTML = `
+    <div class="app-layout">
+      <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon">R</div>
+          <span class="sidebar-brand-text">RepVue</span>
+          <button class="btn btn-ghost btn-icon sm ml-auto" onclick="toggleSidebar()" style="display:none" id="closeSidebarBtn">${icons.close}</button>
+        </div>
+        <nav class="sidebar-nav">
+          ${navSections.map(s=>`
+            <div class="sidebar-section">
+              <div class="sidebar-section-title">${s.label}</div>
+              ${s.items.map(item=>`
+                <a href="${item.href}" class="sidebar-link ${activeRoute===item.href?'active':''}" onclick="closeSidebar()">
+                  <span class="icon">${icons[item.icon]}</span>
+                  <span>${item.label}</span>
+                  ${item.badge?`<span class="badge-count">${item.badge}</span>`:''}
+                </a>
+              `).join('')}
+            </div>
+          `).join('')}
+        </nav>
+        <div class="sidebar-footer">
+          <div class="flex items-center gap-3">
+            <div class="avatar sm" style="background:${getAvatarColor(u.firstName+u.lastName)}">${initials(u.firstName,u.lastName)}</div>
+            <div style="flex:1;min-width:0">
+              <div class="text-sm font-semibold truncate">${u.firstName} ${u.lastName}</div>
+              <div class="text-xs text-muted truncate">${u.email}</div>
+            </div>
+            <button class="btn btn-ghost btn-icon sm" onclick="Store.logout()" title="Sign out">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <div class="top-bar-left">
+            <button class="btn btn-ghost btn-icon mobile-menu-btn" onclick="toggleSidebar()">${icons.menu}</button>
+            <div class="search-box">
+              ${icons.search}
+              <input placeholder="Search anything..." style="background:none;border:none;outline:none">
+            </div>
+          </div>
+          <div class="top-bar-right">
+            <button class="btn btn-ghost btn-icon" onclick="Store.toggleTheme();renderDashboardLayout(content,'${activeRoute}')" title="Toggle theme">
+              ${Store.theme==='light'?icons.moon:icons.sun}
+            </button>
+            <div style="position:relative">
+              <button class="btn btn-ghost btn-icon" onclick="toggleNotifications()" id="notifBtn">
+                ${icons.bell}
+                ${unread?`<span style="position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid var(--bg-card)"></span>`:''}
+              </button>
+              <div class="notif-dropdown hidden" id="notifDropdown">
+                <div class="notif-header">
+                  <span class="font-semibold text-sm">Notifications</span>
+                  <button class="btn btn-ghost btn-sm" onclick="markAllRead()">Mark all read</button>
+                </div>
+                ${DB.notifications.slice(0,5).map(n=>`
+                  <div class="notif-item ${n.isRead?'':'unread'}" onclick="markNotifRead('${n.id}')">
+                    <div class="notif-dot" style="background:${n.type==='review'?'var(--primary)':n.type==='campaign'?'var(--success)':n.type==='lead'?'#8b5cf6':'var(--info)'};opacity:${n.isRead?.3:1}"></div>
+                    <div>
+                      <div class="notif-title">${n.title}</div>
+                      <div class="notif-msg">${n.message}</div>
+                      <div class="notif-time">${timeAgo(n.createdAt)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+                <div style="padding:10px;text-align:center;border-top:1px solid var(--border)">
+                  <a href="/dashboard/notifications" class="text-sm font-medium">View all notifications</a>
+                </div>
+              </div>
+            </div>
+            <div class="avatar sm" style="background:${getAvatarColor(u.firstName+u.lastName)}">${initials(u.firstName,u.lastName)}</div>
+          </div>
+        </header>
+        <div class="page-content" id="pageContent"></div>
+      </main>
+    </div>
+  `;
+
+  // Render content
+  setTimeout(() => {
+    const pc = $('#pageContent');
+    if (pc && typeof content === 'function') content();
+  }, 10);
+
+  // Responsive sidebar
+  if (window.innerWidth <= 1024) {
+    $('#closeSidebarBtn').style.display = 'flex';
+  }
+}
+
+function toggleSidebar() {
+  const sb = $('#sidebar');
+  const ov = $('#sidebarOverlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('show');
+}
+function closeSidebar() {
+  if (window.innerWidth <= 1024) {
+    $('#sidebar')?.classList.remove('open');
+    $('#sidebarOverlay')?.classList.remove('show');
+  }
+}
+function toggleNotifications() {
+  const dd = $('#notifDropdown');
+  dd.classList.toggle('hidden');
+}
+function markNotifRead(id) {
+  const n = DB.notifications.find(x=>x.id===id);
+  if(n) n.isRead=true;
+  handleRoute();
+}
+function markAllRead() {
+  DB.notifications.forEach(n=>n.isRead=true);
+  showToast('Done','All notifications marked as read','success');
+  handleRoute();
+}
+
+// ---- Dashboard: Overview ----
+function renderDashboard() {
+  renderDashboardLayout(() => {
+    const reviews = DB.reviews;
+    const avgRating = (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1);
+    const posCount = reviews.filter(r=>r.sentiment==='POSITIVE').length;
+    const respRate = Math.round(reviews.filter(r=>r.status==='RESPONDED').length/reviews.length*100);
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade">
+        <h1 class="page-title">Good morning, ${Store.currentUser.firstName}! 👋</h1>
+        <p class="page-subtitle">Here's what's happening with your reputation today.</p>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px">
+        <div class="kpi-card blue animate-fade delay-1">
+          <div class="flex justify-between items-start">
+            <div class="kpi-icon" style="background:var(--primary-light);color:var(--primary)">★</div>
+          </div>
+          <div class="kpi-value">${avgRating}</div>
+          <div class="kpi-label">Average Rating</div>
+          <div class="kpi-change up">↑ 0.3 vs last month</div>
+        </div>
+        <div class="kpi-card green animate-fade delay-2">
+          <div class="flex justify-between items-start">
+            <div class="kpi-icon" style="background:var(--success-light);color:var(--success)">💬</div>
+          </div>
+          <div class="kpi-value">${reviews.length}</div>
+          <div class="kpi-label">Total Reviews</div>
+          <div class="kpi-change up">↑ 12% this month</div>
+        </div>
+        <div class="kpi-card purple animate-fade delay-3">
+          <div class="flex justify-between items-start">
+            <div class="kpi-icon" style="background:#ede9fe;color:#7c3aed">📈</div>
+          </div>
+          <div class="kpi-value">${posCount}</div>
+          <div class="kpi-label">Positive Reviews</div>
+          <div class="kpi-change up">↑ 8% this month</div>
+        </div>
+        <div class="kpi-card cyan animate-fade delay-4">
+          <div class="flex justify-between items-start">
+            <div class="kpi-icon" style="background:var(--info-light);color:var(--info)">✓</div>
+          </div>
+          <div class="kpi-value">${respRate}%</div>
+          <div class="kpi-label">Response Rate</div>
+          <div class="kpi-change up">↑ 5% this month</div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:2fr 1fr;gap:20px;margin-bottom:24px">
+        <div class="card animate-fade delay-3">
+          <div class="card-header"><span class="font-semibold">Review Trends</span></div>
+          <div class="card-body"><div class="chart-container"><canvas id="reviewTrendChart"></canvas></div></div>
+        </div>
+        <div class="card animate-fade delay-4">
+          <div class="card-header"><span class="font-semibold">Sentiment Distribution</span></div>
+          <div class="card-body"><div class="chart-container"><canvas id="sentimentChart"></canvas></div></div>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card animate-fade delay-5">
+          <div class="card-header flex justify-between items-center">
+            <span class="font-semibold">Recent Reviews</span>
+            <a href="/dashboard/reviews" class="text-sm font-medium">View all →</a>
+          </div>
+          <div class="card-body" style="padding:0">
+            ${reviews.slice(0,5).map(r=>`
+              <div style="padding:14px 24px;border-bottom:1px solid var(--border-light);display:flex;gap:12px;align-items:flex-start">
+                <div class="avatar sm" style="background:${getAvatarColor(r.authorName)}">${r.authorName.split(' ').map(w=>w[0]).join('')}</div>
+                <div style="flex:1;min-width:0">
+                  <div class="flex justify-between items-center">
+                    <span class="font-semibold text-sm">${r.authorName}</span>
+                    <div class="stars" style="font-size:12px">${getStars(r.rating)}</div>
+                  </div>
+                  <p class="text-sm text-secondary truncate mt-1">${r.content}</p>
+                  <div class="flex gap-2 mt-1">
+                    ${getSentimentBadge(r.sentiment)}
+                    <span class="text-xs text-muted">${r.source} · ${timeAgo(r.publishedAt)}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card animate-fade delay-5">
+          <div class="card-header flex justify-between items-center">
+            <span class="font-semibold">Recent Activity</span>
+            <span class="text-sm text-muted">${DB.activities.length} events</span>
+          </div>
+          <div class="card-body" style="padding:8px 24px">
+            ${DB.activities.slice(0,8).map(a=>`
+              <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)">
+                <div style="width:8px;height:8px;border-radius:50%;background:${a.action.includes('REVIEW')?'var(--primary)':a.action.includes('LEAD')?'#8b5cf6':a.action.includes('CAMPAIGN')?'var(--success)':'var(--info)'};margin-top:6px;flex-shrink:0"></div>
+                <div>
+                  <div class="text-sm">${a.description}</div>
+                  <div class="text-xs text-muted mt-1">${timeAgo(a.createdAt)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Charts
+    setTimeout(() => {
+      const chartOpts = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} };
+      const gridColor = Store.theme==='dark'?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)';
+      const tickColor = Store.theme==='dark'?'#64748b':'#94a3b8';
+
+      // Review Trend
+      const ctx1 = document.getElementById('reviewTrendChart');
+      if(ctx1) {
+        Store.charts.trend = new Chart(ctx1, {
+          type:'line',
+          data:{
+            labels:['Oct W1','Oct W2','Oct W3','Oct W4','Nov W1','Nov W2','Nov W3','Nov W4','Dec W1','Dec W2','Dec W3','Dec W4'],
+            datasets:[{label:'Reviews',data:[3,5,4,7,6,8,5,9,7,11,8,12],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#2563eb'}]
+          },
+          options:{...chartOpts,scales:{x:{grid:{color:gridColor},ticks:{color:tickColor,font:{size:11}}},y:{grid:{color:gridColor},ticks:{color:tickColor,font:{size:11}},beginAtZero:true}}}
+        });
+      }
+
+      // Sentiment
+      const ctx2 = document.getElementById('sentimentChart');
+      if(ctx2) {
+        const pos = reviews.filter(r=>r.sentiment==='POSITIVE').length;
+        const neu = reviews.filter(r=>r.sentiment==='NEUTRAL').length;
+        const neg = reviews.filter(r=>r.sentiment==='NEGATIVE').length;
+        Store.charts.sentiment = new Chart(ctx2, {
+          type:'doughnut',
+          data:{
+            labels:['Positive','Neutral','Negative'],
+            datasets:[{data:[pos,neu,neg],backgroundColor:['#059669','#d97706','#dc2626'],borderWidth:0,spacing:2}]
+          },
+          options:{...chartOpts,cutout:'70%',plugins:{legend:{display:true,position:'bottom',labels:{color:tickColor,padding:12,font:{size:12},usePointStyle:true,pointStyle:'circle'}}}}
+        });
+      }
+    }, 100);
+  }, '/dashboard');
+}
+
+// ---- Dashboard: Reviews ----
+function renderReviews() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div>
+          <h1 class="page-title">Reviews</h1>
+          <p class="page-subtitle">Monitor and respond to all your reviews in one place.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary btn-sm" onclick="showAIResponseDemo()">🤖 AI Response</button>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Sync','Syncing reviews from all platforms...','info')">↻ Sync Reviews</button>
+        </div>
+      </div>
+
+      <div class="tabs mb-4">
+        <div class="tab active" onclick="filterReviews('all',this)">All (${DB.reviews.length})</div>
+        <div class="tab" onclick="filterReviews('NEW',this)">New (${DB.reviews.filter(r=>r.status==='NEW').length})</div>
+        <div class="tab" onclick="filterReviews('RESPONDED',this)">Responded (${DB.reviews.filter(r=>r.status==='RESPONDED').length})</div>
+        <div class="tab" onclick="filterReviews('FLAGGED',this)">Flagged (${DB.reviews.filter(r=>r.status==='FLAGGED').length})</div>
+      </div>
+
+      <div class="flex gap-3 mb-4">
+        <select class="form-input" style="width:160px" onchange="filterReviewsBySource(this.value)">
+          <option value="">All Sources</option>
+          <option value="GOOGLE">Google</option>
+          <option value="FACEBOOK">Facebook</option>
+          <option value="YELP">Yelp</option>
+          <option value="TRUSTPILOT">Trustpilot</option>
+        </select>
+        <select class="form-input" style="width:160px" onchange="filterReviewsByRating(this.value)">
+          <option value="">All Ratings</option>
+          <option value="5">5 Stars</option>
+          <option value="4">4 Stars</option>
+          <option value="3">3 Stars</option>
+          <option value="2">2 Stars</option>
+          <option value="1">1 Star</option>
+        </select>
+      </div>
+
+      <div id="reviewsList"></div>
+    `;
+    renderReviewsList(DB.reviews);
+  }, '/dashboard/reviews');
+}
+
+function renderReviewsList(reviews) {
+  const el = $('#reviewsList');
+  if(!el) return;
+  el.innerHTML = reviews.map((r,i) => `
+    <div class="review-card mb-3 animate-fade" style="animation-delay:${i*50}ms">
+      <div class="review-header">
+        <div class="review-author">
+          <div class="avatar" style="background:${getAvatarColor(r.authorName)}">${r.authorName.split(' ').map(w=>w[0]).join('')}</div>
+          <div>
+            <div class="review-author-name">${r.authorName}</div>
+            <div class="review-source flex gap-2 items-center">
+              <span class="stars" style="font-size:13px">${getStars(r.rating)}</span>
+              <span>·</span>
+              <span>${r.source}</span>
+              <span>·</span>
+              <span>${formatDate(r.publishedAt)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 items-center">
+          ${getSentimentBadge(r.sentiment)}
+          ${getStatusBadge(r.status)}
+        </div>
+      </div>
+      ${r.title?`<div class="font-semibold text-sm mb-1">${r.title}</div>`:''}
+      <div class="review-content">${r.content}</div>
+      ${r.response?`
+        <div style="background:var(--bg-alt);border-radius:var(--radius-sm);padding:12px 16px;margin-top:8px;border-left:3px solid var(--primary)">
+          <div class="text-xs font-semibold text-primary mb-1">Owner Response</div>
+          <p class="text-sm text-secondary">${r.response}</p>
+        </div>
+      `:''}
+      <div class="review-footer mt-3">
+        <div class="flex gap-2">
+          ${!r.response?`<button class="btn btn-outline btn-sm" onclick="respondToReview('${r.id}')">Respond</button>`:''}
+          ${!r.response?`<button class="btn btn-ghost btn-sm" onclick="aiSuggestResponse('${r.id}')">🤖 AI Suggest</button>`:''}
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Info','Review details page','info')">View Details</button>
+        </div>
+        <span class="text-xs text-muted">${r.sentimentScore?`Sentiment: ${Math.round(r.sentimentScore*100)}%`:''}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterReviews(status, tab) {
+  $$('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const filtered = status==='all'?DB.reviews:DB.reviews.filter(r=>r.status===status);
+  renderReviewsList(filtered);
+}
+function filterReviewsBySource(src) {
+  const filtered = src?DB.reviews.filter(r=>r.source===src):DB.reviews;
+  renderReviewsList(filtered);
+}
+function filterReviewsByRating(rating) {
+  const filtered = rating?DB.reviews.filter(r=>r.rating==parseInt(rating)):DB.reviews;
+  renderReviewsList(filtered);
+}
+
+function respondToReview(id) {
+  const review = DB.reviews.find(r=>r.id===id);
+  if(!review) return;
+  showModal('Respond to Review', `
+    <p class="text-sm text-secondary mb-3">Responding to <strong>${review.authorName}</strong>'s review (${review.rating}★)</p>
+    <div style="background:var(--bg-alt);padding:12px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:13px;color:var(--text-secondary)">"${review.content}"</div>
+    <div class="form-group">
+      <label>Your Response</label>
+      <textarea class="form-input" id="reviewResponse" rows="4" placeholder="Write your response...">Thank you for your feedback, ${review.authorName}! We truly appreciate you taking the time to share your experience with us.</textarea>
+    </div>
+  `, () => {
+    const resp = $('#reviewResponse').value;
+    if(resp) {
+      review.response = resp;
+      review.status = 'RESPONDED';
+      closeModal();
+      showToast('Response sent!','Your response has been published.','success');
+      renderReviews();
+    }
+  });
+}
+
+function aiSuggestResponse(id) {
+  const review = DB.reviews.find(r=>r.id===id);
+  if(!review) return;
+  const responses = {
+    POSITIVE: `Thank you so much for your wonderful review, ${review.authorName}! We're thrilled to hear about your positive experience with our team. Your kind words mean the world to us and motivate us to keep delivering exceptional service. We look forward to welcoming you back soon!`,
+    NEUTRAL: `Thank you for sharing your feedback, ${review.authorName}. We appreciate your honest review and would love to learn more about how we can improve your experience. Please don't hesitate to reach out to us directly so we can address your concerns. Your satisfaction is our top priority.`,
+    NEGATIVE: `Thank you for your feedback, ${review.authorName}. We sincerely apologize that your experience didn't meet expectations. We take all feedback seriously and would like to make things right. Please contact us directly so we can discuss your concerns. Your input helps us improve.`,
+  };
+  const suggestion = responses[review.sentiment] || responses.NEUTRAL;
+  showModal('🤖 AI-Generated Response', `
+    <p class="text-sm text-secondary mb-3">AI suggestion for <strong>${review.authorName}</strong>'s review:</p>
+    <div style="background:var(--bg-alt);padding:16px;border-radius:var(--radius-sm);border:1px solid var(--primary);font-size:13px;line-height:1.7">${suggestion}</div>
+    <p class="text-xs text-muted mt-3">You can edit this response before submitting.</p>
+  `, () => {
+    review.response = suggestion;
+    review.status = 'RESPONDED';
+    closeModal();
+    showToast('Response sent!','AI-generated response has been published.','success');
+    renderReviews();
+  }, 'Use This Response');
+}
+
+function showAIResponseDemo() {
+  showToast('AI Response','Select a review and click "AI Suggest" for AI-generated responses','info');
+}
+
+// ---- Dashboard: Reputation Score ----
+function renderReputation() {
+  renderDashboardLayout(() => {
+    const reviews = DB.reviews;
+    const avgRating = (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length).toFixed(1);
+    const posRate = Math.round(reviews.filter(r=>r.sentiment==='POSITIVE').length/reviews.length*100);
+    const score = Math.round((avgRating/5)*40 + (posRate/100)*35 + 0.25*25);
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Reputation Score</h1><p class="page-subtitle">Your AI-powered reputation health at a glance.</p></div>
+      <div class="grid" style="grid-template-columns:1fr 2fr;gap:20px;margin-bottom:24px">
+        <div class="card text-center animate-fade delay-1" style="padding:40px">
+          <div style="width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--primary) ${score}%,var(--bg-hover) ${score}%);margin:0 auto;display:flex;align-items:center;justify-content:center">
+            <div style="width:130px;height:130px;border-radius:50%;background:var(--bg-card);display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font-size:42px;font-weight:900;color:var(--primary)">${score}</div>
+              <div class="text-xs text-muted font-medium">out of 100</div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="text-lg font-bold">${avgRating}★ Average</div>
+            <div class="text-sm text-muted">${reviews.length} total reviews</div>
+          </div>
+          <div class="kpi-change up mt-3" style="display:inline-flex">↑ Improving</div>
+        </div>
+        <div class="card animate-fade delay-2">
+          <div class="card-header"><span class="font-semibold">Score Breakdown</span></div>
+          <div class="card-body">
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-1"><span>Rating Score (40%)</span><span class="font-semibold">${Math.round((avgRating/5)*40)}/40</span></div>
+              <div class="progress-bar"><div class="fill" style="width:${(avgRating/5)*100}%;background:var(--primary)"></div></div>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-1"><span>Sentiment Score (35%)</span><span class="font-semibold">${Math.round(posRate/100*35)}/35</span></div>
+              <div class="progress-bar"><div class="fill" style="width:${posRate}%;background:var(--success)"></div></div>
+            </div>
+            <div class="mb-4">
+              <div class="flex justify-between text-sm mb-1"><span>Response Rate (25%)</span><span class="font-semibold">${Math.round(reviews.filter(r=>r.response).length/reviews.length*25)}/25</span></div>
+              <div class="progress-bar"><div class="fill" style="width:${reviews.filter(r=>r.response).length/reviews.length*100}%;background:var(--info)"></div></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:16px">
+              <h4 class="font-semibold mb-3">Recommendations</h4>
+              <div class="flex flex-col gap-2">
+                ${[
+                  {text:'Increase review response rate to 100%',priority:'High'},
+                  {text:'Address flagged negative reviews immediately',priority:'High'},
+                  {text:'Send more review requests to recent customers',priority:'Medium'},
+                  {text:'Improve average rating through service enhancements',priority:'Medium'},
+                ].map(r=>`
+                  <div class="flex items-center gap-3 p-3 rounded-sm" style="background:var(--bg-alt)">
+                    <span class="badge ${r.priority==='High'?'badge-danger':'badge-warning'}">${r.priority}</span>
+                    <span class="text-sm">${r.text}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card animate-fade delay-3">
+        <div class="card-header"><span class="font-semibold">Source Breakdown</span></div>
+        <div class="card-body">
+          <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+            ${['GOOGLE','FACEBOOK','YELP','TRUSTPILOT'].map(src=>{
+              const srcReviews = reviews.filter(r=>r.source===src);
+              const srcAvg = srcReviews.length?(srcReviews.reduce((s,r)=>s+r.rating,0)/srcReviews.length).toFixed(1):'N/A';
+              return `<div style="padding:16px;background:var(--bg-alt);border-radius:var(--radius-sm);text-align:center">
+                <div class="text-2xl font-bold">${srcAvg}${srcAvg!=='N/A'?'★':''}</div>
+                <div class="text-sm font-semibold mt-1">${src}</div>
+                <div class="text-xs text-muted">${srcReviews.length} reviews</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/reputation');
+}
+
+// ---- Dashboard: Review Analytics ----
+function renderReviewAnalytics() {
+  renderDashboardLayout(() => {
+    const reviews = DB.reviews;
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Review Analytics</h1><p class="page-subtitle">Deep insights into your review performance.</p></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+        <div class="card animate-fade delay-1"><div class="card-header"><span class="font-semibold">Reviews by Source</span></div><div class="card-body"><div class="chart-container"><canvas id="sourceChart"></canvas></div></div></div>
+        <div class="card animate-fade delay-2"><div class="card-header"><span class="font-semibold">Rating Distribution</span></div><div class="card-body"><div class="chart-container"><canvas id="ratingChart"></canvas></div></div></div>
+      </div>
+      <div class="card animate-fade delay-3"><div class="card-header"><span class="font-semibold">Monthly Trend</span></div><div class="card-body"><div class="chart-container"><canvas id="monthlyChart"></canvas></div></div></div>
+    `;
+    setTimeout(()=>{
+      const gridColor=Store.theme==='dark'?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)';const tickColor=Store.theme==='dark'?'#64748b':'#94a3b8';
+      const bySrc={};reviews.forEach(r=>{bySrc[r.source]=(bySrc[r.source]||0)+1});
+      const ctx1=document.getElementById('sourceChart');
+      if(ctx1) Store.charts.source=new Chart(ctx1,{type:'bar',data:{labels:Object.keys(bySrc),datasets:[{data:Object.values(bySrc),backgroundColor:['#2563eb','#7c3aed','#059669','#d97706','#dc2626'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:tickColor}},y:{grid:{color:gridColor},ticks:{color:tickColor},beginAtZero:true}}}});
+
+      const byRating={};reviews.forEach(r=>{byRating[r.rating]=(byRating[r.rating]||0)+1});
+      const ctx2=document.getElementById('ratingChart');
+      if(ctx2) Store.charts.rating=new Chart(ctx2,{type:'bar',data:{labels:[1,2,3,4,5].map(r=>r+'★'),datasets:[{data:[1,2,3,4,5].map(r=>byRating[r]||0),backgroundColor:['#dc2626','#f97316','#d97706','#059669','#2563eb'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:tickColor}},y:{grid:{color:gridColor},ticks:{color:tickColor},beginAtZero:true}}}});
+
+      const ctx3=document.getElementById('monthlyChart');
+      if(ctx3) Store.charts.monthly=new Chart(ctx3,{type:'line',data:{labels:['Jul','Aug','Sep','Oct','Nov','Dec'],datasets:[{label:'Reviews',data:[6,8,10,12,14,15],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.4},{label:'Avg Rating',data:[4.1,4.2,4.3,4.4,4.5,4.5],borderColor:'#059669',tension:.4,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:tickColor,usePointStyle:true}}},scales:{x:{grid:{color:gridColor},ticks:{color:tickColor}},y:{position:'left',grid:{color:gridColor},ticks:{color:tickColor},beginAtZero:true},y1:{position:'right',grid:{display:false},ticks:{color:tickColor},min:1,max:5}}}});
+    },100);
+  }, '/dashboard/reviews/analytics');
+}
+
+// ---- Dashboard: Contacts ----
+function renderContacts() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Contacts</h1><p class="page-subtitle">Manage your customer and prospect database.</p></div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary btn-sm" onclick="showToast('Import','Import from CSV or HubSpot','info')">📥 Import</button>
+          <button class="btn btn-primary btn-sm" onclick="showAddContactModal()">+ Add Contact</button>
+        </div>
+      </div>
+      <div class="card animate-fade delay-1">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Contact</th><th>Company</th><th>Status</th><th>Source</th><th>Score</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${DB.contacts.map(c=>`
+                <tr>
+                  <td><div class="flex items-center gap-3"><div class="avatar sm" style="background:${getAvatarColor(c.firstName+c.lastName)}">${initials(c.firstName,c.lastName)}</div><div><div class="font-semibold text-sm">${c.firstName} ${c.lastName}</div><div class="text-xs text-muted">${c.email}</div></div></div></td>
+                  <td class="text-sm">${c.company||'—'}</td>
+                  <td><span class="badge ${c.status==='CUSTOMER'?'badge-success':c.status==='PROSPECT'?'badge-info':'badge-primary'}">${c.status}</span></td>
+                  <td class="text-sm text-muted">${c.source||'—'}</td>
+                  <td><div class="flex items-center gap-2"><div class="progress-bar" style="width:60px;height:6px"><div class="fill" style="width:${c.score}%;background:${c.score>70?'var(--success)':c.score>40?'var(--warning)':'var(--danger)'}"></div></div><span class="text-xs font-semibold">${c.score}</span></div></td>
+                  <td><div class="flex gap-1"><button class="btn btn-ghost btn-sm btn-icon" onclick="showToast('View','View contact details','info')">👁</button><button class="btn btn-ghost btn-sm btn-icon" onclick="showToast('Edit','Edit contact','info')">✏️</button></div></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/contacts');
+}
+
+function showAddContactModal() {
+  showModal('Add New Contact', `
+    <div class="form-row"><div class="form-group"><label>First Name</label><input class="form-input" id="newContactFirst"></div><div class="form-group"><label>Last Name</label><input class="form-input" id="newContactLast"></div></div>
+    <div class="form-group"><label>Email</label><input type="email" class="form-input" id="newContactEmail"></div>
+    <div class="form-group"><label>Company</label><input class="form-input" id="newContactCompany"></div>
+    <div class="form-group"><label>Phone</label><input class="form-input" id="newContactPhone"></div>
+  `, () => {
+    DB.contacts.push({
+      id:'c'+Date.now(), firstName:$('#newContactFirst').value, lastName:$('#newContactLast').value,
+      email:$('#newContactEmail').value, company:$('#newContactCompany').value, phone:$('#newContactPhone').value,
+      status:'LEAD', source:'manual', score:50,
+    });
+    closeModal(); showToast('Contact added','New contact has been created.','success'); renderContacts();
+  });
+}
+
+// ---- Dashboard: Leads Pipeline ----
+function renderLeads() {
+  renderDashboardLayout(() => {
+    const stages = ['NEW','CONTACTED','QUALIFIED','PROPOSAL','NEGOTIATION','WON','LOST'];
+    const stageColors = {NEW:'var(--primary)',CONTACTED:'#8b5cf6',QUALIFIED:'var(--info)',PROPOSAL:'var(--warning)',NEGOTIATION:'#f97316',WON:'var(--success)',LOST:'var(--danger)'};
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Leads & Pipeline</h1><p class="page-subtitle">Track your sales pipeline and manage opportunities.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Add Lead','Add new lead form','info')">+ Add Lead</button>
+      </div>
+      <div class="pipeline animate-fade delay-1">
+        ${stages.map(stage=>{
+          const leads = DB.leads.filter(l=>l.stage===stage);
+          const totalValue = leads.reduce((s,l)=>s+(l.value||0),0);
+          return `
+            <div class="pipeline-col">
+              <div class="pipeline-header" style="border-top:3px solid ${stageColors[stage]}">
+                <span class="pipeline-title">${stage}</span>
+                <span class="pipeline-count">${leads.length}</span>
+              </div>
+              <div class="pipeline-body">
+                ${leads.map(l=>{
+                  const contact = DB.contacts.find(c=>c.id===l.contactId);
+                  return `
+                    <div class="pipeline-card">
+                      <div class="pipeline-card-name">${contact?contact.firstName+' '+contact.lastName:'Unknown'}</div>
+                      <div class="pipeline-card-company">${contact?.company||'—'}</div>
+                      <div class="flex justify-between items-center">
+                        <div class="pipeline-card-value">${formatCurrency(l.value||0)}</div>
+                        <span class="text-xs text-muted">${l.probability}%</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+                ${leads.length===0?'<div class="text-center text-xs text-muted" style="padding:20px">No leads</div>':''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }, '/dashboard/leads');
+}
+
+// ---- Dashboard: Campaigns ----
+function renderCampaigns() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Campaigns</h1><p class="page-subtitle">Manage your review request and marketing campaigns.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Create','Campaign builder','info')">+ Create Campaign</button>
+      </div>
+      <div class="card animate-fade delay-1">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Campaign</th><th>Type</th><th>Status</th><th>Sent</th><th>Opened</th><th>Completed</th><th>Created</th></tr></thead>
+            <tbody>
+              ${DB.campaigns.map(c=>`
+                <tr>
+                  <td class="font-semibold text-sm">${c.name}</td>
+                  <td><span class="badge badge-neutral">${c.type.replace('_',' ')}</span></td>
+                  <td>${getStatusBadge(c.status)}</td>
+                  <td class="text-sm">${c.stats.sent||'—'}</td>
+                  <td class="text-sm">${c.stats.opened||'—'}</td>
+                  <td class="text-sm">${c.stats.completed||c.stats.clicked||'—'}</td>
+                  <td class="text-sm text-muted">${formatDate(c.createdAt)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/campaigns');
+}
+
+// ---- Dashboard: Review Requests ----
+function renderReviewRequests() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Review Requests</h1><p class="page-subtitle">Track and manage review request campaigns.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Send','Send review requests','info')">+ Send Requests</button>
+      </div>
+      <div class="card animate-fade delay-1">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Contact</th><th>Email</th><th>Channel</th><th>Status</th><th>Sent</th><th>Completed</th></tr></thead>
+            <tbody>
+              ${DB.reviewRequests.map(r=>`
+                <tr>
+                  <td class="font-semibold text-sm">${r.contactName}</td>
+                  <td class="text-sm text-muted">${r.contactEmail}</td>
+                  <td><span class="badge badge-neutral">${r.channel}</span></td>
+                  <td>${getStatusBadge(r.status.toUpperCase())}</td>
+                  <td class="text-sm text-muted">${r.sentAt?formatDate(r.sentAt):'—'}</td>
+                  <td class="text-sm text-muted">${r.completedAt?formatDate(r.completedAt):'—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/review-requests');
+}
+
+// ---- Dashboard: Feedback ----
+function renderFeedback() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Customer Feedback</h1><p class="page-subtitle">Aggregated feedback across all channels.</p></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+        <div class="kpi-card green animate-fade delay-1"><div class="kpi-value">${DB.reviews.filter(r=>r.sentiment==='POSITIVE').length}</div><div class="kpi-label">Positive Feedback</div></div>
+        <div class="kpi-card yellow animate-fade delay-2"><div class="kpi-value">${DB.reviews.filter(r=>r.sentiment==='NEUTRAL').length}</div><div class="kpi-label">Neutral Feedback</div></div>
+        <div class="kpi-card red animate-fade delay-3"><div class="kpi-value">${DB.reviews.filter(r=>r.sentiment==='NEGATIVE').length}</div><div class="kpi-label">Negative Feedback</div></div>
+        <div class="kpi-card blue animate-fade delay-4"><div class="kpi-value">${DB.reviews.length}</div><div class="kpi-label">Total Responses</div></div>
+      </div>
+      ${DB.reviews.filter(r=>r.sentiment).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt)).map((r,i)=>`
+        <div class="review-card mb-3 animate-fade" style="animation-delay:${i*50}ms">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="avatar sm" style="background:${getAvatarColor(r.authorName)}">${r.authorName.split(' ').map(w=>w[0]).join('')}</div>
+            <div><span class="font-semibold text-sm">${r.authorName}</span><span class="text-xs text-muted ml-2">${r.source} · ${formatDate(r.publishedAt)}</span></div>
+            <div class="ml-auto flex gap-2">${getSentimentBadge(r.sentiment)}<div class="stars" style="font-size:13px">${getStars(r.rating)}</div></div>
+          </div>
+          <p class="text-sm text-secondary">${r.content}</p>
+        </div>
+      `).join('')}
+    `;
+  }, '/dashboard/feedback');
+}
+
+// ---- Dashboard: Email Marketing ----
+function renderEmail() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Email Marketing</h1><p class="page-subtitle">Create and manage email campaigns.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Create','Email campaign builder','info')">+ Create Campaign</button>
+      </div>
+      <div class="tabs mb-4">
+        <div class="tab active" onclick="showEmailTab('campaigns',this)">Campaigns</div>
+        <div class="tab" onclick="showEmailTab('templates',this)">Templates</div>
+      </div>
+      <div id="emailContent"></div>
+    `;
+    showEmailTab('campaigns');
+  }, '/dashboard/email');
+}
+
+function showEmailTab(tab, el) {
+  if(el) {$$('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  const ec = $('#emailContent');
+  if(tab==='campaigns') {
+    ec.innerHTML = `<div class="card"><div class="table-wrapper"><table><thead><tr><th>Campaign</th><th>Status</th><th>Sent</th><th>Delivered</th><th>Opened</th><th>Clicked</th></tr></thead><tbody>${DB.emailCampaigns.map(c=>`<tr><td class="font-semibold text-sm">${c.name}</td><td>${getStatusBadge(c.status)}</td><td class="text-sm">${c.stats.sent||0}</td><td class="text-sm">${c.stats.delivered||0}</td><td class="text-sm">${c.stats.opened||0} <span class="text-xs text-muted">(${c.stats.sent?Math.round(c.stats.opened/c.stats.sent*100):0}%)</span></td><td class="text-sm">${c.stats.clicked||0} <span class="text-xs text-muted">(${c.stats.sent?Math.round(c.stats.clicked/c.stats.sent*100):0}%)</span></td></tr>`).join('')}</tbody></table></div></div>`;
+  } else {
+    ec.innerHTML = `<div class="card"><div class="table-wrapper"><table><thead><tr><th>Template</th><th>Subject</th><th>Category</th><th>Actions</th></tr></thead><tbody>${DB.emailTemplates.map(t=>`<tr><td class="font-semibold text-sm">${t.name}</td><td class="text-sm text-secondary">${t.subject}</td><td><span class="badge badge-neutral">${t.category}</span></td><td><button class="btn btn-ghost btn-sm" onclick="showToast('Preview','Template preview','info')">Preview</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+}
+
+// ---- Dashboard: LinkedIn ----
+function renderLinkedIn() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">LinkedIn Automation</h1><p class="page-subtitle">Automated outreach and prospect management.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Create','LinkedIn campaign builder','info')">+ Create Campaign</button>
+      </div>
+      ${DB.linkedInCampaigns.map(c=>`
+        <div class="card mb-4 animate-fade delay-1">
+          <div class="card-header flex justify-between items-center">
+            <div><span class="font-semibold">${c.name}</span>${getStatusBadge(c.status)}</div>
+            <div class="flex gap-2">
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Edit','Edit campaign','info')">Edit</button>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Pause','Campaign paused','warning')">Pause</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px">
+              <div class="text-center"><div class="text-2xl font-bold">${c.stats.sent}</div><div class="text-xs text-muted">Sent</div></div>
+              <div class="text-center"><div class="text-2xl font-bold text-primary">${c.stats.connected}</div><div class="text-xs text-muted">Connected</div></div>
+              <div class="text-center"><div class="text-2xl font-bold text-success">${c.stats.replied}</div><div class="text-xs text-muted">Replied</div></div>
+              <div class="text-center"><div class="text-2xl font-bold" style="color:#8b5cf6">${c.stats.meetings}</div><div class="text-xs text-muted">Meetings</div></div>
+            </div>
+            <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:16px">
+              <h4 class="font-semibold text-sm mb-2">Connection Message</h4>
+              <p class="text-sm text-secondary p-3 rounded-sm" style="background:var(--bg-alt)">${c.connectionMsg}</p>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  }, '/dashboard/linkedin');
+}
+
+// ---- Dashboard: Appointments ----
+function renderAppointments() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    const now = new Date();
+    const month = now.toLocaleString('default',{month:'long',year:'numeric'});
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Appointments</h1><p class="page-subtitle">Schedule and manage appointments.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Schedule','Schedule new appointment','info')">+ Schedule</button>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+        <div class="kpi-card blue animate-fade delay-1"><div class="kpi-value">${DB.appointments.filter(a=>a.status==='SCHEDULED'||a.status==='CONFIRMED').length}</div><div class="kpi-label">Upcoming</div></div>
+        <div class="kpi-card green animate-fade delay-2"><div class="kpi-value">${DB.appointments.filter(a=>a.status==='COMPLETED').length}</div><div class="kpi-label">Completed</div></div>
+      </div>
+      <div class="card animate-fade delay-2">
+        <div class="card-header"><span class="font-semibold">${month}</span></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Appointment</th><th>Contact</th><th>Date & Time</th><th>Duration</th><th>Location</th><th>Status</th></tr></thead>
+            <tbody>
+              ${DB.appointments.sort((a,b)=>new Date(a.startTime)-new Date(b.startTime)).map(a=>{
+                const contact = DB.contacts.find(c=>c.id===a.contactId);
+                const dur = Math.round((new Date(a.endTime)-new Date(a.startTime))/60000);
+                return `<tr>
+                  <td class="font-semibold text-sm">${a.title}</td>
+                  <td class="text-sm">${contact?contact.firstName+' '+contact.lastName:'—'}</td>
+                  <td class="text-sm">${new Date(a.startTime).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} at ${new Date(a.startTime).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</td>
+                  <td class="text-sm">${dur} min</td>
+                  <td class="text-sm text-muted">${a.location||'—'}</td>
+                  <td>${getStatusBadge(a.status)}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/appointments');
+}
+
+// ---- Dashboard: Team ----
+function renderTeam() {
+  renderDashboardLayout(() => {
+    const team = DB.users.filter(u=>u.organizationId===Store.currentUser.organizationId);
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Team Members</h1><p class="page-subtitle">${team.length} members in your organization.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showInviteModal()">+ Invite Member</button>
+      </div>
+      <div class="card animate-fade delay-1">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Last Active</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${team.map(u=>`
+                <tr>
+                  <td><div class="flex items-center gap-3"><div class="avatar" style="background:${getAvatarColor(u.firstName+u.lastName)}">${initials(u.firstName,u.lastName)}</div><div><div class="font-semibold text-sm">${u.firstName} ${u.lastName}</div><div class="text-xs text-muted">${u.email}</div></div></div></td>
+                  <td><span class="badge ${u.role==='ADMIN'?'badge-primary':u.role==='MANAGER'?'badge-info':'badge-neutral'}">${u.role}</span></td>
+                  <td><span class="badge badge-success">Active</span></td>
+                  <td class="text-sm text-muted">Today</td>
+                  <td><button class="btn btn-ghost btn-sm">Edit</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/team');
+}
+
+function showInviteModal() {
+  showModal('Invite Team Member', `
+    <div class="form-group"><label>Email Address</label><input type="email" class="form-input" id="inviteEmail" placeholder="colleague@company.com"></div>
+    <div class="form-group"><label>Role</label><select class="form-input" id="inviteRole"><option value="USER">User</option><option value="MANAGER">Manager</option><option value="ADMIN">Admin</option><option value="VIEWER">Viewer</option></select></div>
+  `, () => {
+    closeModal();
+    showToast('Invitation sent!','An invitation email has been sent.','success');
+  });
+}
+
+// ---- Dashboard: Reports ----
+function renderReports() {
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="flex justify-between items-center mb-6 animate-fade">
+        <div><h1 class="page-title">Reports</h1><p class="page-subtitle">Generate and download comprehensive reports.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Generate','Generating report...','info')">+ Generate Report</button>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        ${[
+          {title:'Monthly Reputation Report',desc:'Complete overview of reviews, sentiment, and response metrics for the month.',icon:'📊'},
+          {title:'Review Source Analysis',desc:'Detailed breakdown of review performance by platform.',icon:'🔍'},
+          {title:'Campaign Performance',desc:'Metrics and ROI analysis for all marketing campaigns.',icon:'📧'},
+          {title:'Team Performance',desc:'Individual team member activity and response metrics.',icon:'👥'},
+          {title:'Customer Sentiment Report',desc:'Deep analysis of customer sentiment trends and patterns.',icon:'💡'},
+          {title:'Competitor Benchmark',desc:'Compare your reputation metrics against industry benchmarks.',icon:'🏆'},
+        ].map((r,i)=>`
+          <div class="card animate-fade cursor-pointer" style="animation-delay:${i*80}ms" onclick="showToast('Report','${r.title} generation started','info')">
+            <div class="card-body">
+              <div style="font-size:32px;margin-bottom:12px">${r.icon}</div>
+              <div class="font-semibold mb-2">${r.title}</div>
+              <p class="text-sm text-secondary">${r.desc}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }, '/dashboard/reports');
+}
+
+// ---- Dashboard: Billing ----
+function renderBilling() {
+  renderDashboardLayout(() => {
+    const org = DB.organizations[0];
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Billing & Subscription</h1><p class="page-subtitle">Manage your plan and payment history.</p></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+        <div class="card animate-fade delay-1">
+          <div class="card-header"><span class="font-semibold">Current Plan</span></div>
+          <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+              <div><div class="text-2xl font-bold">${org.planType}</div><div class="text-sm text-muted">Monthly billing</div></div>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <div class="text-3xl font-bold mb-4">$149<span class="text-sm font-normal text-muted">/month</span></div>
+            <div class="flex gap-2">
+              <button class="btn btn-primary btn-sm" onclick="showToast('Upgrade','Upgrade plan options','info')">Upgrade Plan</button>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Cancel','Cancel subscription','warning')">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div class="card animate-fade delay-2">
+          <div class="card-header"><span class="font-semibold">Next Payment</span></div>
+          <div class="card-body">
+            <div class="text-2xl font-bold mb-2">${formatCurrency(149)}</div>
+            <div class="text-sm text-muted mb-4">Due on January 1, 2025</div>
+            <div class="flex items-center gap-3 p-3 rounded-sm" style="background:var(--bg-alt)">
+              <span style="font-size:20px">💳</span>
+              <div><div class="text-sm font-semibold">Visa ending in 4242</div><div class="text-xs text-muted">Expires 12/2026</div></div>
+              <button class="btn btn-ghost btn-sm ml-auto">Change</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card animate-fade delay-3">
+        <div class="card-header"><span class="font-semibold">Billing History</span></div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th>Invoice</th></tr></thead>
+            <tbody>
+              ${DB.payments.map(p=>`
+                <tr>
+                  <td class="text-sm">${formatDate(p.paidAt)}</td>
+                  <td class="text-sm">${p.description}</td>
+                  <td class="text-sm font-semibold">${formatCurrency(p.amount)}</td>
+                  <td>${getStatusBadge(p.status)}</td>
+                  <td><button class="btn btn-ghost btn-sm" onclick="showToast('Download','Invoice downloaded','success')">📄 PDF</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }, '/dashboard/billing');
+}
+
+// ---- Dashboard: Settings ----
+function renderSettings() {
+  renderDashboardLayout(() => {
+    const u = Store.currentUser;
+    const org = DB.organizations.find(o=>o.id===u.organizationId);
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Settings</h1><p class="page-subtitle">Manage your account and organization settings.</p></div>
+      <div class="tabs mb-4">
+        <div class="tab active" onclick="showSettingsTab('profile',this)">Profile</div>
+        <div class="tab" onclick="showSettingsTab('organization',this)">Organization</div>
+        <div class="tab" onclick="showSettingsTab('notifications',this)">Notifications</div>
+        <div class="tab" onclick="showSettingsTab('integrations',this)">Integrations</div>
+      </div>
+      <div id="settingsContent"></div>
+    `;
+    showSettingsTab('profile');
+  }, '/dashboard/settings');
+}
+
+function showSettingsTab(tab, el) {
+  if(el) {$$('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  const sc = $('#settingsContent');
+  const u = Store.currentUser;
+  const org = DB.organizations.find(o=>o.id===u.organizationId);
+
+  if(tab==='profile') {
+    sc.innerHTML = `
+      <div class="card"><div class="card-body">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="avatar xl" style="background:${getAvatarColor(u.firstName+u.lastName)}">${initials(u.firstName,u.lastName)}</div>
+          <div><div class="text-lg font-bold">${u.firstName} ${u.lastName}</div><div class="text-sm text-muted">${u.email}</div><span class="badge badge-primary mt-1">${u.role}</span></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input class="form-input" value="${u.firstName}"></div>
+          <div class="form-group"><label>Last Name</label><input class="form-input" value="${u.lastName}"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" class="form-input" value="${u.email}"></div>
+        <div class="form-group"><label>Phone</label><input class="form-input" value="${u.phone||''}"></div>
+        <button class="btn btn-primary" onclick="showToast('Saved','Profile updated successfully','success')">Save Changes</button>
+      </div></div>
+    `;
+  } else if(tab==='organization') {
+    sc.innerHTML = `
+      <div class="card"><div class="card-body">
+        <div class="form-group"><label>Organization Name</label><input class="form-input" value="${org.name}"></div>
+        <div class="form-group"><label>Website</label><input class="form-input" value="${org.website||''}"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Industry</label><input class="form-input" value="${org.industry||''}"></div>
+          <div class="form-group"><label>Size</label><select class="form-input"><option ${org.size==='1-10'?'selected':''}>1-10</option><option ${org.size==='10-50'?'selected':''}>10-50</option><option ${org.size==='50-200'?'selected':''}>50-200</option><option ${org.size==='200+'?'selected':''}>200+</option></select></div>
+        </div>
+        <div class="form-group"><label>Address</label><input class="form-input" value="${org.address||''}"></div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input class="form-input" value="${org.city||''}"></div>
+          <div class="form-group"><label>State</label><input class="form-input" value="${org.state||''}"></div>
+        </div>
+        <button class="btn btn-primary" onclick="showToast('Saved','Organization settings updated','success')">Save Changes</button>
+      </div></div>
+    `;
+  } else if(tab==='notifications') {
+    sc.innerHTML = `
+      <div class="card"><div class="card-body">
+        ${[
+          {label:'New review alerts',desc:'Get notified when a new review is posted',on:true},
+          {label:'Negative review alerts',desc:'Immediate alerts for negative reviews',on:true},
+          {label:'Campaign completion',desc:'Notify when campaigns finish',on:true},
+          {label:'Lead updates',desc:'Notify on lead stage changes',on:false},
+          {label:'Weekly digest',desc:'Weekly reputation summary email',on:true},
+          {label:'Billing reminders',desc:'Payment due reminders',on:true},
+        ].map(n=>`
+          <div class="flex items-center justify-between p-4 border-b last:border-0">
+            <div><div class="text-sm font-semibold">${n.label}</div><div class="text-xs text-muted">${n.desc}</div></div>
+            <label style="position:relative;display:inline-block;width:44px;height:24px"><input type="checkbox" ${n.on?'checked':''} style="opacity:0;width:0;height:0"><span style="position:absolute;cursor:pointer;inset:0;background:${n.on?'var(--primary)':'var(--border)'};border-radius:12px;transition:.3s"><span style="position:absolute;content:'';height:18px;width:18px;left:${n.on?'23px':'3px'};bottom:3px;background:#fff;border-radius:50%;transition:.3s"></span></span></label>
+          </div>
+        `).join('')}
+        <div class="p-4"><button class="btn btn-primary" onclick="showToast('Saved','Notification preferences updated','success')">Save Preferences</button></div>
+      </div></div>
+    `;
+  } else if(tab==='integrations') {
+    sc.innerHTML = `
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        ${[
+          {name:'Google Business',desc:'Sync reviews from Google Business Profile',connected:true,icon:'🔍'},
+          {name:'Facebook',desc:'Monitor Facebook page reviews',connected:true,icon:'📘'},
+          {name:'HubSpot CRM',desc:'Sync contacts and deals with HubSpot',connected:false,icon:'🟠'},
+          {name:'GoHighLevel',desc:'Connect your GHL account',connected:false,icon:'🟢'},
+          {name:'Google Calendar',desc:'Sync appointments with Google Calendar',connected:true,icon:'📅'},
+          {name:'Calendly',desc:'Import Calendly scheduled meetings',connected:false,icon:'📆'},
+          {name:'Apollo.io',desc:'Enrich contacts with Apollo data',connected:false,icon:'🚀'},
+          {name:'Stripe',desc:'Payment processing integration',connected:true,icon:'💳'},
+          {name:'LinkedIn',desc:'LinkedIn automation and outreach',connected:false,icon:'💼'},
+          {name:'SendGrid',desc:'Email delivery service',connected:true,icon:'📧'},
+        ].map(int=>`
+          <div class="card">
+            <div class="card-body">
+              <div class="flex items-center justify-between mb-3">
+                <span style="font-size:28px">${int.icon}</span>
+                <span class="badge ${int.connected?'badge-success':'badge-neutral'}">${int.connected?'Connected':'Not connected'}</span>
+              </div>
+              <div class="font-semibold mb-1">${int.name}</div>
+              <p class="text-xs text-muted mb-3">${int.desc}</p>
+              <button class="btn ${int.connected?'btn-ghost':'btn-outline'} btn-sm w-full" onclick="showToast('${int.name}',int.connected?'Settings opened':'Connect flow initiated','info')">${int.connected?'Settings':'Connect'}</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+// ---- Admin Panel ----
+function renderAdmin() {
+  if(!Store.currentUser||!['SUPER_ADMIN','ADMIN'].includes(Store.currentUser.role)){navigate('/dashboard');return;}
+  renderDashboardLayout(() => {
+    const pc = $('#pageContent');
+    pc.innerHTML = `
+      <div class="mb-6 animate-fade"><h1 class="page-title">Admin Panel</h1><p class="page-subtitle">Platform management and analytics.</p></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px">
+        <div class="kpi-card blue animate-fade delay-1"><div class="kpi-value">${DB.users.length}</div><div class="kpi-label">Total Users</div></div>
+        <div class="kpi-card green animate-fade delay-2"><div class="kpi-value">${DB.organizations.length}</div><div class="kpi-label">Organizations</div></div>
+        <div class="kpi-card purple animate-fade delay-3"><div class="kpi-value">${DB.reviews.length}</div><div class="kpi-label">Total Reviews</div></div>
+        <div class="kpi-card cyan animate-fade delay-4"><div class="kpi-value">${formatCurrency(DB.payments.reduce((s,p)=>s+p.amount,0))}</div><div class="kpi-label">Total Revenue</div></div>
+      </div>
+      <div class="tabs mb-4">
+        <div class="tab active" onclick="showAdminTab('users',this)">Users</div>
+        <div class="tab" onclick="showAdminTab('organizations',this)">Organizations</div>
+        <div class="tab" onclick="showAdminTab('audit',this)">Audit Logs</div>
+      </div>
+      <div id="adminContent"></div>
+    `;
+    showAdminTab('users');
+  }, '/admin');
+}
+
+function showAdminTab(tab, el) {
+  if(el) {$$('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+  const ac = $('#adminContent');
+  if(tab==='users') {
+    ac.innerHTML = `<div class="card"><div class="table-wrapper"><table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Org</th><th>Status</th></tr></thead><tbody>${DB.users.map(u=>`<tr><td class="font-semibold text-sm">${u.firstName} ${u.lastName}</td><td class="text-sm text-muted">${u.email}</td><td><span class="badge badge-primary">${u.role}</span></td><td class="text-sm">${DB.organizations.find(o=>o.id===u.organizationId)?.name||'—'}</td><td><span class="badge badge-success">Active</span></td></tr>`).join('')}</tbody></table></div></div>`;
+  } else if(tab==='organizations') {
+    ac.innerHTML = `<div class="card"><div class="table-wrapper"><table><thead><tr><th>Organization</th><th>Plan</th><th>Status</th><th>Industry</th><th>Users</th></tr></thead><tbody>${DB.organizations.map(o=>`<tr><td class="font-semibold text-sm">${o.name}</td><td><span class="badge badge-info">${o.planType}</span></td><td><span class="badge badge-success">${o.subscriptionStatus}</span></td><td class="text-sm">${o.industry||'—'}</td><td class="text-sm">${DB.users.filter(u=>u.organizationId===o.id).length}</td></tr>`).join('')}</tbody></table></div></div>`;
+  } else {
+    ac.innerHTML = `<div class="card"><div class="card-body"><div class="text-center text-muted" style="padding:40px">
+      <div style="font-size:40px;margin-bottom:12px">📋</div>
+      <div class="font-semibold">Audit Logs</div>
+      <p class="text-sm mt-2">Audit trail showing all system activities, user actions, and changes.</p>
+      <div class="mt-4" style="text-align:left">
+        ${DB.activities.slice(0,10).map(a=>`<div class="flex items-center gap-3 p-3 border-b"><div class="w-2 h-2 rounded-full" style="background:var(--primary)"></div><div class="flex-1"><div class="text-sm">${a.description}</div><div class="text-xs text-muted">${timeAgo(a.createdAt)}</div></div></div>`).join('')}
+      </div>
+    </div></div></div>`;
+  }
+}
+
+// ---- Modal ----
+function showModal(title, bodyHTML, onConfirm, confirmText='Save') {
+  const existing = document.querySelector('.modal-overlay');
+  if(existing) existing.remove();
+  const modal = h('div',{className:'modal-overlay',onclick:e=>{if(e.target===modal)closeModal()}},
+    h('div',{className:'modal'},
+      h('div',{className:'modal-header'},h('span',{className:'modal-title',textContent:title}),h('button',{className:'btn btn-ghost btn-icon sm',onclick:closeModal,innerHTML:icons.close})),
+      h('div',{className:'modal-body',innerHTML:bodyHTML}),
+      h('div',{className:'modal-footer'},
+        h('button',{className:'btn btn-secondary',onclick:closeModal,textContent:'Cancel'}),
+        h('button',{className:'btn btn-primary',onclick:onConfirm,textContent:confirmText})
+      )
+    )
+  );
+  document.body.appendChild(modal);
+  Store.currentModal = modal;
+}
+function closeModal() {
+  Store.currentModal?.remove();
+  Store.currentModal = null;
+}
+
+// ---- Register Routes ----
+route('/', () => { if(Store.currentUser) navigate('/dashboard'); else renderLanding(); });
+route('/login', renderLogin);
+route('/register', renderRegister);
+route('/dashboard', renderDashboard);
+route('/dashboard/reputation', renderReputation);
+route('/dashboard/reviews', renderReviews);
+route('/dashboard/reviews/analytics', renderReviewAnalytics);
+route('/dashboard/feedback', renderFeedback);
+route('/dashboard/review-requests', renderReviewRequests);
+route('/dashboard/campaigns', renderCampaigns);
+route('/dashboard/email', renderEmail);
+route('/dashboard/linkedin', renderLinkedIn);
+route('/dashboard/contacts', renderContacts);
+route('/dashboard/leads', renderLeads);
+route('/dashboard/appointments', renderAppointments);
+route('/dashboard/team', renderTeam);
+route('/dashboard/reports', renderReports);
+route('/dashboard/billing', renderBilling);
+route('/dashboard/settings', renderSettings);
+route('/admin', renderAdmin);
+
+// Static pages
+['about','contact','blog','faq','privacy','terms'].forEach(page => {
+  route(`/${page}`, () => {
+    const titles = {about:'About RepVue',contact:'Contact Us',blog:'Blog',faq:'FAQ',privacy:'Privacy Policy',terms:'Terms of Service'};
+    const app = $('#app');
+    app.innerHTML = `
+      <div class="landing-nav">
+        <div class="landing-nav-inner">
+          <a href="/" class="flex items-center gap-2"><div class="sidebar-brand-icon">R</div><span class="text-xl font-bold">RepVue</span></a>
+          <div class="flex gap-6 text-sm"><a href="/#features" class="text-secondary">Features</a><a href="/#pricing" class="text-secondary">Pricing</a></div>
+          <div class="flex items-center gap-3">
+            <button class="btn btn-ghost btn-sm" onclick="Store.toggleTheme();handleRoute()">${Store.theme==='light'?icons.moon:icons.sun}</button>
+            <a href="/login" class="btn btn-ghost btn-sm">Sign In</a>
+            <a href="/register" class="btn btn-primary btn-sm">Start Free Trial</a>
+          </div>
+        </div>
+      </div>
+      <div style="max-width:800px;margin:0 auto;padding:120px 24px 80px">
+        <h1 style="font-size:36px;font-weight:900;margin-bottom:24px">${titles[page]}</h1>
+        <div style="color:var(--text-secondary);line-height:1.8;font-size:15px">
+          ${page==='about'?`<p>RepVue Technologies Inc. is a leading AI-powered reputation management platform headquartered in San Francisco, California. Founded in 2023, we help over 2,500 businesses monitor, manage, and improve their online presence.</p><h2 style="font-size:24px;font-weight:700;color:var(--text);margin:32px 0 12px">Our Mission</h2><p>To empower every business with the tools and intelligence they need to build trust and grow through authentic reputation management.</p><h2 style="font-size:24px;font-weight:700;color:var(--text);margin:32px 0 12px">Leadership</h2><p>Our team of 45+ professionals brings expertise from Google, Salesforce, and HubSpot, combining deep knowledge of AI, marketing technology, and customer experience.</p><h2 style="font-size:24px;font-weight:700;color:var(--text);margin:32px 0 12px">Contact</h2><p>RepVue Technologies Inc.<br>1847 Market Street, Suite 300<br>San Francisco, CA 94103<br>Email: hello@repvue.io<br>Phone: +1 (415) 555-0198</p>`:''}
+          ${page==='contact'?`<p>We'd love to hear from you. Reach out to our team for any questions, demo requests, or partnership inquiries.</p><div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:32px"><div class="card"><div class="card-body"><h3 class="font-bold mb-2">Sales</h3><p class="text-sm">sales@repvue.io<br>+1 (415) 555-0198</p></div></div><div class="card"><div class="card-body"><h3 class="font-bold mb-2">Support</h3><p class="text-sm">support@repvue.io<br>Mon-Fri 9am-6pm PT</p></div></div><div class="card"><div class="card-body"><h3 class="font-bold mb-2">Office</h3><p class="text-sm">1847 Market Street, Suite 300<br>San Francisco, CA 94103</p></div></div><div class="card"><div class="card-body"><h3 class="font-bold mb-2">Partnerships</h3><p class="text-sm">partners@repvue.io</p></div></div></div>`:''}
+          ${page==='blog'?`<p>Insights, tips, and strategies for managing your business reputation.</p>${[{title:'5 Strategies to Improve Your Google Rating in 2025',date:'Dec 15, 2024',desc:'Proven tactics to boost your Google Business Profile rating and attract more customers.'},{title:'The ROI of Reputation Management: A Data-Driven Analysis',date:'Dec 10, 2024',desc:'How investing in reputation management delivers measurable returns for businesses of all sizes.'},{title:'AI in Reputation Management: What You Need to Know',date:'Dec 5, 2024',desc:'Exploring how artificial intelligence is transforming the way businesses monitor and respond to reviews.'},{title:'How to Handle Negative Reviews Like a Pro',date:'Nov 28, 2024',desc:'Expert tips for responding to negative reviews in a way that builds trust and wins back customers.'}].map(b=>`<div class="card mb-4" style="cursor:pointer"><div class="card-body"><div class="text-xs text-muted mb-2">${b.date}</div><h3 class="font-bold text-lg mb-2" style="color:var(--primary)">${b.title}</h3><p class="text-sm">${b.desc}</p></div></div>`).join('')}`:''}
+          ${page==='faq'?'<div style="margin-top:32px">'+[{q:'What is RepVue?',a:'RepVue is an AI-powered reputation management platform that helps businesses monitor reviews, generate AI responses, manage contacts, and run marketing campaigns.'},{q:'Is there a free trial?',a:'Yes! We offer a 14-day free trial with full access to all features. No credit card required.'},{q:'Which review platforms do you support?',a:'We support Google Business, Facebook, Yelp, Trustpilot, BBB, and 50+ additional platforms.'},{q:'How does the AI response generator work?',a:'Our AI analyzes the review content, sentiment, and context to generate professional, personalized responses that match your brand voice.'},{q:'Can I cancel my subscription anytime?',a:'Yes, you can cancel your subscription at any time. Your access continues until the end of your billing period.'},{q:'Do you offer custom enterprise plans?',a:'Yes! Contact our sales team for custom pricing, dedicated support, and white-label options.'}].map(f=>`<div class="card mb-3"><div class="card-body"><h3 class="font-semibold mb-2">${f.q}</h3><p class="text-sm text-secondary">${f.a}</p></div></div>`).join('')+'</div>':''}
+          ${page==='privacy'?`<p>Last updated: December 1, 2024</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Information We Collect</h2><p>We collect information you provide directly, including account details, business information, and usage data. We also collect technical data such as IP addresses, browser type, and device information.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">How We Use Your Information</h2><p>We use your information to provide and improve our services, process transactions, send communications, and ensure platform security. We do not sell your personal information to third parties.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Data Security</h2><p>We implement industry-standard security measures including encryption, access controls, and regular security audits. We are SOC 2 Type II certified.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Your Rights</h2><p>You have the right to access, correct, delete, or export your personal data. Contact privacy@repvue.io for data requests.</p>`:''}
+          ${page==='terms'?`<p>Last updated: December 1, 2024</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Acceptance of Terms</h2><p>By accessing or using RepVue, you agree to be bound by these Terms of Service and all applicable laws and regulations.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Use License</h2><p>We grant you a limited, non-exclusive, non-transferable license to use RepVue for your business purposes in accordance with your subscription plan.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">User Responsibilities</h2><p>You are responsible for maintaining the confidentiality of your account credentials and for all activities under your account.</p><h2 style="font-size:20px;font-weight:700;color:var(--text);margin:24px 0 8px">Limitation of Liability</h2><p>RepVue Technologies Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages.</p>`:''}
+        </div>
+      </div>
+      <footer class="landing-footer" style="padding:32px 24px"><div class="footer-bottom" style="max-width:800px;margin:0 auto"><span>© ${new Date().getFullYear()} RepVue Technologies Inc.</span><a href="/" class="text-muted hover:text-white">← Back to Home</a></div></footer>
+    `;
+  });
+});
+
+// ---- Auth callback route ----
+route('/auth/callback', () => {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+  if(token) {
+    // Handle OAuth callback
+    navigate('/dashboard');
+  } else {
+    navigate('/login');
+  }
+});
+
+// ---- Initialize ----
+Store.init();
+handleRoute();
+</script>
+</body>
+</html>
